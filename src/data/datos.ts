@@ -198,20 +198,3 @@ export const objetos: Record<number, Objeto[]> = {
     },
   ],
 }
-
-/** Avatar guía: prompts para el personaje que sustituiría el atril en cada sala. */
-const A = 'Full body portrait of a friendly museum guide character standing and gesturing toward the viewer as if explaining, facing camera, neutral plain mid-gray studio background, soft even light, photorealistic, consistent character design, no text. Outfit: '
-export const avatares: Record<number, string> = {
-  1: A + 'Paleolithic hunter-gatherer clothing made of tanned hides and furs, bone necklace, ochre marks on the face.',
-  2: A + 'Sumerian kaunakes tufted wool skirt and shawl, Mesopotamian scribe holding a clay tablet.',
-  3: A + 'Ancient Egyptian white linen kilt or sheath dress, broad beaded collar necklace, kohl eyeliner, sandals.',
-  4: A + 'Han dynasty Chinese hanfu robe with wide sleeves and sash, hair in a topknot, holding a bamboo scroll.',
-  5: A + 'Ancient Israelite simple wool tunic and mantle with fringes, sandals, holding a round matzah.',
-  6: A + 'Achaemenid Persian courtier robe with pleated sleeves, cylindrical felt hat, gold bracelets.',
-  7: A + 'Classical Greek white chiton and himation draped over one shoulder, laurel wreath, holding a kylix cup.',
-  8: A + 'Roman toga over a tunic, leather sandals, holding a small wax tablet with the menu of a banquet.',
-  9: A + 'Medieval steward of a castle with a heraldic tabard, belt, and a carving knife at the waist.',
-  10: A + 'Mexica noble with embroidered cotton tilmatli cloak, feather headdress accents, jade necklace, sandals.',
-  11: A + 'Italian Renaissance scalco (banquet master) with velvet doublet, beret and gold chain.',
-  12: A + '19th century French chef in white double-breasted jacket and tall toque, Carême era.',
-}
