@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import type { Sala } from '../data/salas'
 import { setEstado, useEstado } from '../lib/store'
 import { reproducirGuiado } from '../lib/recorrido'
+import { montajes } from '../data/datos'
 
 export function Ficha({ sala }: { sala: Sala }) {
   const abierta = useEstado((e) => e.panel === 'ficha')
@@ -36,6 +37,9 @@ export function Ficha({ sala }: { sala: Sala }) {
           <p className="volada">Sala {sala.numero} · {sala.nombre} · {sala.periodo}</p>
           <h2>{sala.obra}</h2>
           <p className="ficha__lema">{sala.lema}</p>
+
+          <h3>Tipo de montaje</h3>
+          <p><strong>{montajes[sala.numero]?.tipo}.</strong> {montajes[sala.numero]?.nota}</p>
 
           <h3>Análisis de composición visual</h3>
           <p className="capitular">{sala.analisis}</p>

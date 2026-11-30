@@ -4,11 +4,13 @@ import { useSyncExternalStore } from 'react'
 type Estado = {
   dentro: boolean
   sala: number // número de la sala actual (1 a 12)
-  panel: 'ficha' | 'mapa' | null
+  panel: 'ficha' | 'mapa' | 'objetos' | null
+  visita: boolean // visita guiada automática: al terminar cada sala pregunta si seguir
+  pregunta: 'bienvenida' | 'siguiente' | 'fin' | null
   vista: string
   guiado: boolean
   resaltado: number | null // elemento del platillo que la guía está nombrando
-  audio: { activo: boolean; reproduciendo: boolean; progreso: number; frase: string; provisional: boolean }
+  audio: { activo: boolean; reproduciendo: boolean; progreso: number; frase: string; provisional: boolean; titulo: string }
 }
 
 /** La sala se puede abrir directo con un enlace como …/#sala-5 */
@@ -22,10 +24,12 @@ let estado: Estado = {
   dentro: false,
   sala: salaDelEnlace(),
   panel: null,
+  visita: false,
+  pregunta: null,
   vista: 'sala',
   guiado: false,
   resaltado: null,
-  audio: { activo: false, reproduciendo: false, progreso: 0, frase: '', provisional: true },
+  audio: { activo: false, reproduciendo: false, progreso: 0, frase: '', provisional: true, titulo: '' },
 }
 const oyentes = new Set<() => void>()
 

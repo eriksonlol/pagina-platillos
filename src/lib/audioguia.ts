@@ -31,9 +31,20 @@ function actualizar(p: number, reproduciendo: boolean) {
   setEstado((e) => ({ audio: { ...e.audio, activo: true, reproduciendo, progreso: p, frase: fraseEn(p) } }))
 }
 
+const alTerminar = new Set<(guiado: boolean) => void>()
+/** Avisa cuando una narración termina sola (no cuando se detiene a mano). */
+export const cuandoTermine = (f: (guiado: boolean) => void) => {
+  alTerminar.add(f)
+  return () => {
+    alTerminar.delete(f)
+  }
+}
+
 function terminar() {
+  const eraGuiado = getEstado().guiado
   actualizar(1, false)
   setEstado({ guiado: false, resaltado: null })
+  alTerminar.forEach((f) => f(eraGuiado))
 }
 
 function vozEspanol() {
@@ -47,14 +58,20 @@ function vozEspanol() {
 }
 
 export function reproducir(sala: Sala) {
+  reproducirTexto(sala.guion, sala.audio, `Audioguía · Sala ${sala.numero}`)
+}
+
+/** Reproduce cualquier texto: primero busca su grabación y, si no existe, usa la voz provisional. */
+export function reproducirTexto(texto: string, src: string | null, titulo: string) {
   detener(false)
   const mio = ++turno
-  partir(sala.guion)
-  const conArchivo = !!sala.audio && !sinArchivo.has(sala.audio)
-  setEstado({ audio: { activo: true, reproduciendo: true, progreso: 0, frase: frases[0]?.texto ?? '', provisional: !conArchivo } })
+  partir(texto)
+  const sala = { guion: texto, audio: src }
+  const conArchivo = !!src && !sinArchivo.has(src)
+  setEstado({ audio: { activo: true, reproduciendo: true, progreso: 0, frase: frases[0]?.texto ?? '', provisional: !conArchivo, titulo } })
   if (!conArchivo) return vozProvisional(sala, mio)
 
-  const a = new Audio(sala.audio!)
+  const a = new Audio(src!)
   audioEl = a
   a.ontimeupdate = () => audioEl === a && actualizar(a.currentTime / (a.duration || 1), !a.paused)
   a.onended = () => audioEl === a && terminar()
@@ -72,7 +89,7 @@ export function reproducir(sala: Sala) {
   })
 }
 
-function vozProvisional(sala: Sala, mio: number) {
+function vozProvisional(sala: { guion: string }, mio: number) {
   if (!('speechSynthesis' in window)) {
     // Sin voz disponible: se avanzan los subtítulos a ritmo de lectura (~2.6 palabras/s).
     const dur = (sala.guion.split(/\s+/).length / 2.6) * 1000
@@ -101,6 +118,7 @@ function vozProvisional(sala: Sala, mio: number) {
 export function pausarOReanudar(sala: Sala) {
   const a = getEstado().audio
   if (!a.activo || a.progreso >= 1) return reproducir(sala)
+  void sala
   if (audioEl) {
     if (audioEl.paused) void audioEl.play()
     else audioEl.pause()

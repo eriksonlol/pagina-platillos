@@ -8,6 +8,7 @@ export function Hud({ sala }: { sala: Sala }) {
   const guiado = useEstado((e) => e.guiado)
   const nota = sala.vistas.find((v) => v.id === vista)?.nota
   const tomas = sala.vistas.filter((v) => v.id !== 'arco')
+  const pregunta = useEstado((e) => e.pregunta)
   const cerca = vista === 'obra' || vista === 'platillo'
 
   return (
@@ -25,6 +26,9 @@ export function Hud({ sala }: { sala: Sala }) {
         <button className="redondo" title="Mapa del recorrido" onClick={() => setEstado({ panel: 'mapa' })}>
           Salas
         </button>
+        <button className="redondo" title="Objetos de la época y datos curiosos" onClick={() => setEstado({ panel: 'objetos' })}>
+          Objetos
+        </button>
         <button className="redondo" title="Ficha de la obra" onClick={() => setEstado({ panel: 'ficha' })}>
           Ficha
         </button>
@@ -34,7 +38,7 @@ export function Hud({ sala }: { sala: Sala }) {
         <p key={vista} className="nota-vista">{nota}</p>
       )}
 
-      {!audio && (
+      {!audio && !pregunta && (
         <div className={`tomas ${cerca ? 'tomas--discreta' : ''}`}>
           <button className="tomas__guia" onClick={() => reproducirGuiado(sala)}>
             <svg viewBox="0 0 20 20"><path d="M6 4l10 6-10 6z" /></svg>

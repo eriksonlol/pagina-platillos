@@ -17,7 +17,7 @@ export function Reproductor({ sala }: { sala: Sala }) {
           )}
         </button>
         <div className="reproductor__info">
-          <span>Audioguía · Sala {sala.numero}</span>
+          <span>{a.titulo || `Audioguía · Sala ${sala.numero}`}</span>
           <div className="pista"><div style={{ width: `${a.progreso * 100}%` }} /></div>
           {a.provisional && <span className="nota">Voz provisional, se reemplaza por la grabación final</span>}
         </div>

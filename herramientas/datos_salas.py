@@ -40,17 +40,33 @@ CLAVES = {
 
 # Frase del guion donde empieza cada toma del recorrido guiado.
 GUIA = {
- 2: [('Estás en la tierra', 'sala'), ('Mira la placa', 'obra'), ('Lee la obra', 'platillo'), ('En esta sala el montaje', 'sala')],
- 3: [('Estás frente a un altar', 'sala'), ('Mira la obra de frente', 'obra'), ('Empieza por la base', 'platillo'), ('En esta sala el montaje', 'sala')],
- 4: [('Respira', 'sala'), ('Ahora mira el plato', 'platillo'), ('En esta sala el montaje', 'sala')],
- 5: [('En esta sala, la belleza', 'sala'), ('Mira la gran losa', 'obra'), ('En el centro está', 'platillo'), ('Nada sobra', 'sala')],
- 6: [('Bienvenido al paraíso', 'sala'), ('Mira la bandeja', 'obra'), ('En el centro se levanta', 'platillo'), ('Aquí el color', 'sala')],
- 7: [('Aquí la mesa', 'sala'), ('Mira el plato', 'obra'), ('En el centro hay', 'platillo'), ('En esta sala el montaje', 'sala')],
- 8: [('Prepárate', 'sala'), ('Mira el centro', 'platillo'), ('Fíjate en la plata', 'sala')],
- 9: [('Entras al gran salón', 'sala'), ('Mira la base', 'platillo'), ('En esta sala el montaje', 'sala')],
- 10: [('Estás frente a un cosmos', 'sala'), ('Mira el centro', 'platillo'), ('Observa el barro negro', 'obra'), ('En esta sala aparece', 'sala')],
- 11: [('Detente un momento', 'sala'), ('Mira de dónde viene', 'obra'), ('Ahora busca el centro', 'platillo'), ('En esta sala el montaje', 'sala')],
- 12: [('Llegas al final', 'sala'), ('Mira primero', 'platillo'), ('Recuerda la losa', 'sala')],
+ 2: [('Estás en la tierra', 'sala'), ('Mira la placa', 'obra'), ('Lee la obra', 'platillo'), ('Cada franja es un registro', 'detalle'), ('En el centro, el cordero', 'platillo'), ('En esta sala el montaje', 'sala')],
+ 3: [('Estás frente a un altar', 'sala'), ('Mira la obra de frente', 'obra'), ('Empieza por la base', 'platillo'), ('Así se apilaban', 'detalle'), ('Ahora detente', 'platillo'), ('En esta sala el montaje', 'sala')],
+ 4: [('Respira', 'sala'), ('Ahora mira el plato', 'platillo'), ('En esta sala el montaje', 'detalle')],
+ 5: [('En esta sala, la belleza', 'sala'), ('Mira la gran losa', 'obra'), ('Se elegía la piedra', 'detalle'), ('En el centro está', 'platillo'), ('Nada sobra', 'sala')],
+ 6: [('Bienvenido al paraíso', 'sala'), ('Mira la bandeja', 'obra'), ('En el centro se levanta', 'platillo'), ('Aquí el color', 'detalle'), ('En esta sala el montaje', 'sala')],
+ 7: [('Aquí la mesa', 'sala'), ('Mira el plato', 'obra'), ('En el centro hay', 'platillo'), ('En esta sala el montaje', 'detalle')],
+ 8: [('Prepárate', 'sala'), ('Mira el centro', 'platillo'), ('Fíjate en la plata', 'detalle'), ('En esta sala el montaje', 'sala')],
+ 9: [('Entras al gran salón', 'sala'), ('Mira la base', 'platillo'), ('Fíjate en los colores', 'detalle'), ('En esta sala el montaje', 'sala')],
+ 10: [('Estás frente a un cosmos', 'sala'), ('En Mesoamérica, el mundo', 'detalle'), ('Mira el centro', 'platillo'), ('Observa el barro negro', 'obra'), ('En esta sala aparece', 'sala')],
+ 11: [('Detente un momento', 'sala'), ('Mira de dónde viene', 'obra'), ('Ahora busca el centro', 'platillo'), ('En esta sala el montaje', 'detalle')],
+ 12: [('Llegas al final', 'sala'), ('Mira primero', 'platillo'), ('Con el servicio a la rusa', 'detalle'), ('Recuerda la losa', 'sala')],
+}
+
+# Elemento decorativo con información de cada sala (como las pinturas rupestres de la Sala 1):
+# punto en el render, nombre corto, etiqueta y nota.
+DECOR = {
+ 2: (200, 330, 'Friso', 'Friso del Estandarte de Ur', 'El friso cuenta el banquete en registros: el rey arriba, los sirvientes abajo. La obra copia ese orden en franjas.'),
+ 3: (1150, 330, 'Relieves', 'Relieves de ofrendas', 'Las tumbas de Tebas muestran los alimentos apilados en mesas de ofrenda, en simetría perfecta. De ahí sale la torre de la obra.'),
+ 4: (100, 480, 'Biombos', 'Biombos de tinta', 'La pintura de paisaje deja grandes zonas sin pintar: el vacío también compone, igual que el borde negro del plato.'),
+ 5: (145, 310, 'Muros', 'Muros de piedra caliza', 'Una sala desnuda a propósito: piedra clara y sin adorno, porque aquí la belleza está en el significado.'),
+ 6: (150, 250, 'Azulejos', 'Azulejos de arabescos', 'Los muros repiten un motivo alrededor de un centro, el mismo ritmo de mosaico que sigue el anillo de color de la obra.'),
+ 7: (290, 560, 'Klinai', 'Klinai, lechos del simposio', 'Los griegos comían recostados en estos lechos. El plato se pensó para verse de cerca, desde un solo comensal.'),
+ 8: (110, 230, 'Frescos', 'Frescos pompeyanos', 'El rojo pompeyano y las escenas de banquete de los muros reaparecen en la paleta y en la teatralidad de la obra.'),
+ 9: (225, 140, 'Estandartes', 'Estandartes heráldicos', 'Amarillo, verde, rojo y oro: los colores de los escudos de armas son los mismos de la obra.'),
+ 10: (150, 330, 'Relieves', 'Relieves de piedra', 'Los muros tallados recuerdan los altares orientados a cuatro rumbos y un centro, el mismo orden del quincunce.'),
+ 11: (300, 690, 'Perspectiva', 'Piso en perspectiva', 'El damero dibuja líneas que corren hacia un punto de fuga: el Renacimiento pensó la mesa desde un punto de vista, como un cuadro.'),
+ 12: (150, 260, 'Boiserie', 'Boiserie dorada', 'El salón dorado recuerda la mesa barroca, llena de piezas. El plato blanco muestra el cambio: del exceso al vacío.'),
 }
 
 # Palabra del guion que enciende cada elemento del platillo (en el orden de capas.py).
@@ -125,6 +141,12 @@ def sala(n):
         pp[1] = round(PUERTA_TOP[n] + 30)
     P = mundo(W, H, [pp[0], pp[1], 0.3])
     pos_puerta = [P[0] * 0.22, 0, P[2] * 0.22]
+    dx, dy, dnom, detq, dnota = DECOR[n]
+    dn = round(muestrear(os.path.join(RAIZ, 'public', dirn, 'sala-fondo-prof.png'), dx, dy), 3)
+    mx, my = min(max(dx, 380), W - 380), min(max(dy, 230), H - 200)
+    MD = mundo(W, H, [mx, my, dn])
+    vista_detalle = dict(id='detalle', nombre=dnom, escena='sala', pos=r([MD[0] * 0.25, 0.05, MD[2] * 0.22]), mira=[mx, my, dn], fov=40, libertad=0.7, nota=dnota)
+    punto_detalle = dict(id='detalle', escena='sala', en=[dx, dy, dn], etiqueta=detq, accion='vista', vista='detalle')
     sig = n + 1 if n < 12 else 1
     nom_sig = BASE[sig][1] if sig > 1 else 'Prehistoria'
     WP, HP = mp['ancho'], mp['alto']
@@ -170,12 +192,14 @@ def sala(n):
             dict(id='obra', nombre='La obra', escena='sala', pos=r(pos_obra), mira=[ms['obra'][0], oy - 25, round(nO, 3)], fov=round(fov_obra), libertad=0.6),
             dict(id='platillo', nombre='El platillo', escena='platillo', pos=[0, 0.2, -0.1], mira=[round(WP / 2), round(cy), 0.84], fov=46, libertad=0.5),
             dict(id='atril', nombre='Atril', escena='sala', pos=r(pos_atril), mira=[ms['atril'][0], ms['atril'][1] - 40, ms['nAtr']], fov=40),
+            vista_detalle,
             dict(id='arco', nombre='Siguiente sala', escena='sala', pos=r(pos_puerta), mira=[pp[0], pp[1], 0.3], fov=40,
                  nota=NOTA_PUERTA.format(n=sig, nom=nom_sig) if sig > 1 else 'Fin del recorrido. Cruza para volver a la Sala 1.'),
         ],
         puntos=[
             dict(id='obra', escena='sala', en=[ms['obra'][0], oy - 45, round(nO, 3)], etiqueta=obra, accion='vista', vista='obra'),
             dict(id='atril', escena='sala', en=[ms['atril'][0], ms['atril'][1], ms['nAtr']], etiqueta='Audioguía', accion='audio'),
+            punto_detalle,
             dict(id='arco', escena='sala', en=[pp[0], pp[1], 0.3], etiqueta=(f'Sala {sig} · {nom_sig}' if sig > 1 else 'Volver a la Sala 1'), accion='sala', sala=sig),
         ],
         paneles=dict(vista='obra', izq=[max(ped_x0 + 45, ms['obra'][0] - margen), oy + 20, round(nO, 3)], der=[min(ped_x1 - 40, ms['obra'][0] + margen), oy + 20, round(nO, 3)]),

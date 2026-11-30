@@ -1,11 +1,14 @@
 import type { Sala } from '../data/salas'
 import { setEstado } from '../lib/store'
 import { iniciarAmbiente } from '../lib/ambiente'
+import { darBienvenida } from './Preguntas'
 
 export function Entrada({ sala }: { sala: Sala }) {
   const entrar = () => {
     iniciarAmbiente()
     setEstado({ dentro: true })
+    // la guía da la bienvenida y pregunta si comenzar la visita
+    setTimeout(darBienvenida, 1200)
   }
   return (
     <section className="entrada">

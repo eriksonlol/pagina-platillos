@@ -337,3 +337,28 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 }
 /* área de toque más amplia que el aro visible */
 .punto-luz::before { content: ''; position: absolute; left: -31px; top: -31px; width: 62px; height: 62px; border-radius: 50%; }
+
+/* tipo de montaje en el panel flotante */
+.flotante__montaje { margin: 0.2rem 0 0.7rem; padding: 0.45rem 0.6rem; border-left: 2px solid var(--ocre); background: rgba(200,100,45,0.12); font-family: var(--serif); font-style: italic; font-size: 0.95rem; line-height: 1.3; }
+.flotante__montaje span { display: block; font-family: var(--sans); font-style: normal; font-size: 0.6rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--ocre-claro); margin-bottom: 0.15rem; }
+
+/* preguntas de la visita guiada */
+.pregunta {
+  position: absolute; left: 50%; bottom: max(1.4rem, env(safe-area-inset-bottom)); transform: translateX(-50%); z-index: 30;
+  width: min(36rem, calc(100% - 2rem)); padding: 1.2rem 1.4rem 1.3rem; background: rgba(18,12,8,0.88); backdrop-filter: blur(8px);
+  border-top: 2px solid var(--ocre); color: var(--papel); animation: sube 0.5s ease both; box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+}
+.museo--audio .pregunta { bottom: 9.5rem; }
+.pregunta .volada { color: var(--ocre-claro); }
+.pregunta__texto { font-family: var(--serif); font-size: 1.25rem; line-height: 1.4; margin: 0.35rem 0 1rem; }
+.pregunta__botones { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.pregunta__botones .boton-flotante { width: auto; }
+
+/* mamparas de objetos de época */
+.mampara { margin-top: 1.8rem; padding-top: 1.4rem; border-top: 1px solid rgba(43,30,21,0.15); }
+.mampara__figura { margin: 0 0 0.8rem; }
+.mampara__figura img { width: 100%; aspect-ratio: 4/3; object-fit: cover; display: block; background: #e9dfcc; }
+.mampara__figura:empty { display: none; }
+.mampara__epoca { font-family: var(--sans) !important; font-size: 0.68rem !important; letter-spacing: 0.16em; text-transform: uppercase; color: var(--ocre); margin: 0; }
+.ficha .mampara__titulo { font-family: var(--serif); font-size: 1.5rem; font-weight: 400; font-style: italic; letter-spacing: 0; text-transform: none; color: var(--tinta); margin: 0.2rem 0 0.4rem; }
+.mampara .boton-flotante { color: var(--tinta); border-color: rgba(43,30,21,0.3); margin-top: 0.4rem; }

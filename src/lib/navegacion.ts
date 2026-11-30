@@ -1,12 +1,15 @@
 import { detener } from './audioguia'
 import { getEstado, setEstado } from './store'
 import { camara } from '../scene/Escena'
+import { salas } from '../data/salas'
+import { reproducirGuiado } from './recorrido'
 
 // Cambio de sala: la imagen se funde a negro, se carga la sala nueva y vuelve a abrir.
 let velo: HTMLDivElement | null = null
 export const registrarVelo = (el: HTMLDivElement | null) => (velo = el)
 
-export function irASala(n: number) {
+/** `guiar`: al llegar, la audioguía de la nueva sala arranca sola (visita guiada). */
+export function irASala(n: number, guiar = false) {
   if (n === getEstado().sala) return setEstado({ panel: null, vista: 'sala' })
   detener()
   camara.inclina = null
@@ -23,5 +26,6 @@ export function irASala(n: number) {
       velo.style.opacity = '0'
       setTimeout(() => velo && (velo.style.transition = ''), 1500)
     }, 650)
+    if (guiar) setTimeout(() => reproducirGuiado(salas[n - 1]), 1900)
   }, 720)
 }

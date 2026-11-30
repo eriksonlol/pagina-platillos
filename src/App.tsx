@@ -13,6 +13,8 @@ import { useRecorridoGuiado } from './lib/recorrido'
 import { irASala, registrarVelo } from './lib/navegacion'
 import { salaDelEnlace, setEstado } from './lib/store'
 import { Mapa } from './ui/Mapa'
+import { Objetos } from './ui/Objetos'
+import { Preguntas } from './ui/Preguntas'
 
 export default function App() {
   const numero = useEstado((e) => e.sala)
@@ -62,6 +64,8 @@ export default function App() {
       {dentro && <Reproductor sala={sala} />}
       <Ficha sala={sala} />
       <Mapa actual={sala.numero} />
+      <Objetos sala={sala} />
+      <Preguntas sala={sala} />
       {!dentro && <Entrada sala={sala} />}
     </div>
   )

@@ -189,6 +189,24 @@ export const salasResto: Sala[] = [
         "fov": 40
       },
       {
+        "id": "detalle",
+        "nombre": "Friso",
+        "escena": "sala",
+        "pos": [
+          -0.55,
+          0.05,
+          -1.28
+        ],
+        "mira": [
+          380,
+          330,
+          0.525
+        ],
+        "fov": 40,
+        "libertad": 0.7,
+        "nota": "El friso cuenta el banquete en registros: el rey arriba, los sirvientes abajo. La obra copia ese orden en franjas."
+      },
+      {
         "id": "arco",
         "nombre": "Siguiente sala",
         "escena": "sala",
@@ -229,6 +247,18 @@ export const salasResto: Sala[] = [
         ],
         "etiqueta": "Audioguía",
         "accion": "audio"
+      },
+      {
+        "id": "detalle",
+        "escena": "sala",
+        "en": [
+          200,
+          330,
+          0.525
+        ],
+        "etiqueta": "Friso del Estandarte de Ur",
+        "accion": "vista",
+        "vista": "detalle"
       },
       {
         "id": "arco",
@@ -330,6 +360,14 @@ export const salasResto: Sala[] = [
       },
       {
         "frase": "Lee la obra",
+        "vista": "platillo"
+      },
+      {
+        "frase": "Cada franja es un registro",
+        "vista": "detalle"
+      },
+      {
+        "frase": "En el centro, el cordero",
         "vista": "platillo"
       },
       {
@@ -526,6 +564,24 @@ export const salasResto: Sala[] = [
         "fov": 40
       },
       {
+        "id": "detalle",
+        "nombre": "Relieves",
+        "escena": "sala",
+        "pos": [
+          0.32,
+          0.05,
+          -0.75
+        ],
+        "mira": [
+          996,
+          330,
+          0.929
+        ],
+        "fov": 40,
+        "libertad": 0.7,
+        "nota": "Las tumbas de Tebas muestran los alimentos apilados en mesas de ofrenda, en simetría perfecta. De ahí sale la torre de la obra."
+      },
+      {
         "id": "arco",
         "nombre": "Siguiente sala",
         "escena": "sala",
@@ -566,6 +622,18 @@ export const salasResto: Sala[] = [
         ],
         "etiqueta": "Audioguía",
         "accion": "audio"
+      },
+      {
+        "id": "detalle",
+        "escena": "sala",
+        "en": [
+          1150,
+          330,
+          0.929
+        ],
+        "etiqueta": "Relieves de ofrendas",
+        "accion": "vista",
+        "vista": "detalle"
       },
       {
         "id": "arco",
@@ -684,6 +752,14 @@ export const salasResto: Sala[] = [
       },
       {
         "frase": "Empieza por la base",
+        "vista": "platillo"
+      },
+      {
+        "frase": "Así se apilaban",
+        "vista": "detalle"
+      },
+      {
+        "frase": "Ahora detente",
         "vista": "platillo"
       },
       {
@@ -883,6 +959,24 @@ export const salasResto: Sala[] = [
         "fov": 40
       },
       {
+        "id": "detalle",
+        "nombre": "Biombos",
+        "escena": "sala",
+        "pos": [
+          -0.52,
+          0.05,
+          -1.22
+        ],
+        "mira": [
+          380,
+          480,
+          0.557
+        ],
+        "fov": 40,
+        "libertad": 0.7,
+        "nota": "La pintura de paisaje deja grandes zonas sin pintar: el vacío también compone, igual que el borde negro del plato."
+      },
+      {
         "id": "arco",
         "nombre": "Siguiente sala",
         "escena": "sala",
@@ -923,6 +1017,18 @@ export const salasResto: Sala[] = [
         ],
         "etiqueta": "Audioguía",
         "accion": "audio"
+      },
+      {
+        "id": "detalle",
+        "escena": "sala",
+        "en": [
+          100,
+          480,
+          0.557
+        ],
+        "etiqueta": "Biombos de tinta",
+        "accion": "vista",
+        "vista": "detalle"
       },
       {
         "id": "arco",
@@ -1024,7 +1130,7 @@ export const salasResto: Sala[] = [
       },
       {
         "frase": "En esta sala el montaje",
-        "vista": "sala"
+        "vista": "detalle"
       }
     ]
   },
@@ -1200,6 +1306,24 @@ export const salasResto: Sala[] = [
         "fov": 40
       },
       {
+        "id": "detalle",
+        "nombre": "Muros",
+        "escena": "sala",
+        "pos": [
+          -0.65,
+          0.05,
+          -1.52
+        ],
+        "mira": [
+          380,
+          310,
+          0.435
+        ],
+        "fov": 40,
+        "libertad": 0.7,
+        "nota": "Una sala desnuda a propósito: piedra clara y sin adorno, porque aquí la belleza está en el significado."
+      },
+      {
         "id": "arco",
         "nombre": "Siguiente sala",
         "escena": "sala",
@@ -1240,6 +1364,18 @@ export const salasResto: Sala[] = [
         ],
         "etiqueta": "Audioguía",
         "accion": "audio"
+      },
+      {
+        "id": "detalle",
+        "escena": "sala",
+        "en": [
+          145,
+          310,
+          0.435
+        ],
+        "etiqueta": "Muros de piedra caliza",
+        "accion": "vista",
+        "vista": "detalle"
       },
       {
         "id": "arco",
@@ -1349,6 +1485,10 @@ export const salasResto: Sala[] = [
       {
         "frase": "Mira la gran losa",
         "vista": "obra"
+      },
+      {
+        "frase": "Se elegía la piedra",
+        "vista": "detalle"
       },
       {
         "frase": "En el centro está",
@@ -1547,6 +1687,24 @@ export const salasResto: Sala[] = [
         "fov": 40
       },
       {
+        "id": "detalle",
+        "nombre": "Azulejos",
+        "escena": "sala",
+        "pos": [
+          -0.64,
+          0.05,
+          -1.51
+        ],
+        "mira": [
+          380,
+          250,
+          0.439
+        ],
+        "fov": 40,
+        "libertad": 0.7,
+        "nota": "Los muros repiten un motivo alrededor de un centro, el mismo ritmo de mosaico que sigue el anillo de color de la obra."
+      },
+      {
         "id": "arco",
         "nombre": "Siguiente sala",
         "escena": "sala",
@@ -1587,6 +1745,18 @@ export const salasResto: Sala[] = [
         ],
         "etiqueta": "Audioguía",
         "accion": "audio"
+      },
+      {
+        "id": "detalle",
+        "escena": "sala",
+        "en": [
+          150,
+          250,
+          0.439
+        ],
+        "etiqueta": "Azulejos de arabescos",
+        "accion": "vista",
+        "vista": "detalle"
       },
       {
         "id": "arco",
@@ -1713,6 +1883,10 @@ export const salasResto: Sala[] = [
       },
       {
         "frase": "Aquí el color",
+        "vista": "detalle"
+      },
+      {
+        "frase": "En esta sala el montaje",
         "vista": "sala"
       }
     ]
@@ -1903,6 +2077,24 @@ export const salasResto: Sala[] = [
         "fov": 40
       },
       {
+        "id": "detalle",
+        "nombre": "Klinai",
+        "escena": "sala",
+        "pos": [
+          -0.72,
+          0.05,
+          -1.7
+        ],
+        "mira": [
+          380,
+          560,
+          0.384
+        ],
+        "fov": 40,
+        "libertad": 0.7,
+        "nota": "Los griegos comían recostados en estos lechos. El plato se pensó para verse de cerca, desde un solo comensal."
+      },
+      {
         "id": "arco",
         "nombre": "Siguiente sala",
         "escena": "sala",
@@ -1943,6 +2135,18 @@ export const salasResto: Sala[] = [
         ],
         "etiqueta": "Audioguía",
         "accion": "audio"
+      },
+      {
+        "id": "detalle",
+        "escena": "sala",
+        "en": [
+          290,
+          560,
+          0.384
+        ],
+        "etiqueta": "Klinai, lechos del simposio",
+        "accion": "vista",
+        "vista": "detalle"
       },
       {
         "id": "arco",
@@ -2058,7 +2262,7 @@ export const salasResto: Sala[] = [
       },
       {
         "frase": "En esta sala el montaje",
-        "vista": "sala"
+        "vista": "detalle"
       }
     ]
   },
@@ -2248,6 +2452,24 @@ export const salasResto: Sala[] = [
         "fov": 40
       },
       {
+        "id": "detalle",
+        "nombre": "Frescos",
+        "escena": "sala",
+        "pos": [
+          -0.59,
+          0.05,
+          -1.4
+        ],
+        "mira": [
+          380,
+          230,
+          0.478
+        ],
+        "fov": 40,
+        "libertad": 0.7,
+        "nota": "El rojo pompeyano y las escenas de banquete de los muros reaparecen en la paleta y en la teatralidad de la obra."
+      },
+      {
         "id": "arco",
         "nombre": "Siguiente sala",
         "escena": "sala",
@@ -2288,6 +2510,18 @@ export const salasResto: Sala[] = [
         ],
         "etiqueta": "Audioguía",
         "accion": "audio"
+      },
+      {
+        "id": "detalle",
+        "escena": "sala",
+        "en": [
+          110,
+          230,
+          0.478
+        ],
+        "etiqueta": "Frescos pompeyanos",
+        "accion": "vista",
+        "vista": "detalle"
       },
       {
         "id": "arco",
@@ -2399,6 +2633,10 @@ export const salasResto: Sala[] = [
       },
       {
         "frase": "Fíjate en la plata",
+        "vista": "detalle"
+      },
+      {
+        "frase": "En esta sala el montaje",
         "vista": "sala"
       }
     ]
@@ -2590,6 +2828,24 @@ export const salasResto: Sala[] = [
         "fov": 40
       },
       {
+        "id": "detalle",
+        "nombre": "Estandartes",
+        "escena": "sala",
+        "pos": [
+          -0.48,
+          0.05,
+          -1.12
+        ],
+        "mira": [
+          380,
+          230,
+          0.608
+        ],
+        "fov": 40,
+        "libertad": 0.7,
+        "nota": "Amarillo, verde, rojo y oro: los colores de los escudos de armas son los mismos de la obra."
+      },
+      {
         "id": "arco",
         "nombre": "Siguiente sala",
         "escena": "sala",
@@ -2630,6 +2886,18 @@ export const salasResto: Sala[] = [
         ],
         "etiqueta": "Audioguía",
         "accion": "audio"
+      },
+      {
+        "id": "detalle",
+        "escena": "sala",
+        "en": [
+          225,
+          140,
+          0.608
+        ],
+        "etiqueta": "Estandartes heráldicos",
+        "accion": "vista",
+        "vista": "detalle"
       },
       {
         "id": "arco",
@@ -2747,6 +3015,10 @@ export const salasResto: Sala[] = [
       {
         "frase": "Mira la base",
         "vista": "platillo"
+      },
+      {
+        "frase": "Fíjate en los colores",
+        "vista": "detalle"
       },
       {
         "frase": "En esta sala el montaje",
@@ -2946,6 +3218,24 @@ export const salasResto: Sala[] = [
         "fov": 40
       },
       {
+        "id": "detalle",
+        "nombre": "Relieves",
+        "escena": "sala",
+        "pos": [
+          -0.66,
+          0.05,
+          -1.55
+        ],
+        "mira": [
+          380,
+          330,
+          0.424
+        ],
+        "fov": 40,
+        "libertad": 0.7,
+        "nota": "Los muros tallados recuerdan los altares orientados a cuatro rumbos y un centro, el mismo orden del quincunce."
+      },
+      {
         "id": "arco",
         "nombre": "Siguiente sala",
         "escena": "sala",
@@ -2986,6 +3276,18 @@ export const salasResto: Sala[] = [
         ],
         "etiqueta": "Audioguía",
         "accion": "audio"
+      },
+      {
+        "id": "detalle",
+        "escena": "sala",
+        "en": [
+          150,
+          330,
+          0.424
+        ],
+        "etiqueta": "Relieves de piedra",
+        "accion": "vista",
+        "vista": "detalle"
       },
       {
         "id": "arco",
@@ -3090,6 +3392,10 @@ export const salasResto: Sala[] = [
       {
         "frase": "Estás frente a un cosmos",
         "vista": "sala"
+      },
+      {
+        "frase": "En Mesoamérica, el mundo",
+        "vista": "detalle"
       },
       {
         "frase": "Mira el centro",
@@ -3291,6 +3597,24 @@ export const salasResto: Sala[] = [
         "fov": 40
       },
       {
+        "id": "detalle",
+        "nombre": "Perspectiva",
+        "escena": "sala",
+        "pos": [
+          -0.55,
+          0.05,
+          -1.29
+        ],
+        "mira": [
+          380,
+          568,
+          0.522
+        ],
+        "fov": 40,
+        "libertad": 0.7,
+        "nota": "El damero dibuja líneas que corren hacia un punto de fuga: el Renacimiento pensó la mesa desde un punto de vista, como un cuadro."
+      },
+      {
         "id": "arco",
         "nombre": "Siguiente sala",
         "escena": "sala",
@@ -3331,6 +3655,18 @@ export const salasResto: Sala[] = [
         ],
         "etiqueta": "Audioguía",
         "accion": "audio"
+      },
+      {
+        "id": "detalle",
+        "escena": "sala",
+        "en": [
+          300,
+          690,
+          0.522
+        ],
+        "etiqueta": "Piso en perspectiva",
+        "accion": "vista",
+        "vista": "detalle"
       },
       {
         "id": "arco",
@@ -3456,7 +3792,7 @@ export const salasResto: Sala[] = [
       },
       {
         "frase": "En esta sala el montaje",
-        "vista": "sala"
+        "vista": "detalle"
       }
     ]
   },
@@ -3645,6 +3981,24 @@ export const salasResto: Sala[] = [
         "fov": 40
       },
       {
+        "id": "detalle",
+        "nombre": "Boiserie",
+        "escena": "sala",
+        "pos": [
+          -0.49,
+          0.05,
+          -1.14
+        ],
+        "mira": [
+          380,
+          260,
+          0.596
+        ],
+        "fov": 40,
+        "libertad": 0.7,
+        "nota": "El salón dorado recuerda la mesa barroca, llena de piezas. El plato blanco muestra el cambio: del exceso al vacío."
+      },
+      {
         "id": "arco",
         "nombre": "Siguiente sala",
         "escena": "sala",
@@ -3685,6 +4039,18 @@ export const salasResto: Sala[] = [
         ],
         "etiqueta": "Audioguía",
         "accion": "audio"
+      },
+      {
+        "id": "detalle",
+        "escena": "sala",
+        "en": [
+          150,
+          260,
+          0.596
+        ],
+        "etiqueta": "Boiserie dorada",
+        "accion": "vista",
+        "vista": "detalle"
       },
       {
         "id": "arco",
@@ -3774,6 +4140,10 @@ export const salasResto: Sala[] = [
       {
         "frase": "Mira primero",
         "vista": "platillo"
+      },
+      {
+        "frase": "Con el servicio a la rusa",
+        "vista": "detalle"
       },
       {
         "frase": "Recuerda la losa",

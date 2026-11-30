@@ -5,6 +5,7 @@ import { camara, mundo } from '../scene/Escena'
 import { getEstado, setEstado, useEstado } from '../lib/store'
 import { reproducirGuiado } from '../lib/recorrido'
 import { irASala } from '../lib/navegacion'
+import { montajes } from '../data/datos'
 
 // Todo lo que flota en la sala: puntos de luz, paneles junto a la obra,
 // etiquetas de los elementos del platillo. Se anclan a puntos 3D y se
@@ -119,6 +120,7 @@ export function Capa3D({ sala }: { sala: Sala }) {
         <article ref={reg('panel-izq', { escena: 'sala', en: p.izq, vista: p.vista, modo: 'izq' })} className="flotante flotante--izq">
           <p className="volada">Sala {sala.numero} · {sala.periodo}</p>
           <h3>{sala.obra}</h3>
+          <p className="flotante__montaje"><span>Tipo de montaje</span>{montajes[sala.numero]?.tipo}</p>
           <h4>Análisis de composición</h4>
           <p>{sala.analisis}</p>
         </article>
