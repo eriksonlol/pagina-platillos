@@ -128,6 +128,33 @@ def pausa(pausas: list[dict], dur: float, respira: bool, nivel: float, rng: rand
     return seg * (nivel / 0.1)
 
 
+BANDAS = [(120, 250, 200), (250, 500, 350), (500, 1000, 700), (1000, 2000, 1400),
+          (2000, 4000, 2800), (4000, 6000, 4900)]
+
+
+def perfil(x: np.ndarray, sr: int) -> np.ndarray:
+    """Reparto de energía por bandas (dB relativos) sólo en los tramos con voz."""
+    from scipy.signal import welch
+    h = int(sr * 0.02)
+    n = len(x) // h
+    r = np.sqrt(np.mean(x[: n * h].reshape(n, h) ** 2, axis=1))
+    voz = np.repeat(r > 0.25 * np.percentile(r, 90), h)
+    f, p = welch(x[: len(voz)][voz], sr, nperseg=4096)
+    tot = p.sum()
+    return np.array([10 * np.log10(p[(f >= a) & (f < b)].sum() / tot) for a, b, _ in BANDAS])
+
+
+def ecualizacion(wav: np.ndarray, ref: np.ndarray) -> str:
+    """EQ que acerca el timbre al de la muestra original (calidez y presencia) y
+    recorta por encima de 7 kHz, donde vive la estridencia digital del modelo."""
+    dif = ref - perfil(wav, SR)
+    dif = np.clip(dif - dif[1], -3, 7)  # 250-500 Hz como ancla
+    dif[0] += 1.0  # un poco más de cuerpo en graves-medios
+    filtros = [f'equalizer=f={fc}:t=q:w=1:g={g:.1f}' for (_, _, fc), g in zip(BANDAS, dif) if abs(g) > 0.5]
+    filtros += ['lowpass=f=8000', 'deesser=i=0.3']
+    return ','.join(filtros)
+
+
 def main() -> None:
     filtros = sys.argv[1:]
     textos = json.load(open(os.path.join(AQUI, 'textos.json'), encoding='utf-8'))
@@ -153,10 +180,12 @@ def main() -> None:
     api = TTS('tts_models/multilingual/multi-dataset/xtts_v2').to('cpu')
     modelo = api.synthesizer.tts_model
     gpt, voz = modelo.get_conditioning_latents(
-        audio_path=[os.path.join(AQUI, 'muestra.flac')], gpt_cond_len=30, max_ref_length=30
+        audio_path=[os.path.join(AQUI, 'muestra.flac')], gpt_cond_len=60, gpt_cond_chunk_len=6, max_ref_length=80
     )
 
     pausas = cargar_pausas()
+    muestra, sr_m = sf.read(os.path.join(AQUI, 'muestra.flac'), dtype='float32')
+    ref = perfil(muestra, sr_m)
     ritmo, ritmos = 16.0, []  # caracteres por segundo, se ajusta con lo generado
     for t in textos:
         inicio = time.time()
@@ -209,7 +238,7 @@ def main() -> None:
             sf.write(tmp.name, wav, SR)
             subprocess.run(
                 ['ffmpeg', '-y', '-loglevel', 'error', '-i', tmp.name,
-                 '-af', 'loudnorm=I=-17:TP=-1.5', '-ar', '44100', '-ac', '1', '-b:a', '96k', destino],
+                 '-af', ecualizacion(wav, ref) + ',loudnorm=I=-17:TP=-1.5', '-ar', '44100', '-ac', '1', '-b:a', '96k', destino],
                 check=True,
             )
         dur = len(wav) / SR
