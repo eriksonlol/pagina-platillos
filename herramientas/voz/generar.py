@@ -31,7 +31,7 @@ torch.manual_seed(7)
 
 def frases(texto: str) -> list[str]:
     """Parte en oraciones (XTTS en español rinde mejor con fragmentos cortos)."""
-    partes = re.split(r'(?<=[.!?…:;])\s+', texto.strip())
+    partes = re.split(r'(?<=[.!?…])\s+', texto.strip())
     # frases de una o dos palabras se pegan a la siguiente: XTTS divaga con textos tan cortos
     juntas: list[str] = []
     for p in partes:
@@ -43,7 +43,7 @@ def frases(texto: str) -> list[str]:
     salida: list[str] = []
     for p in partes:
         # oraciones muy largas: se cortan en la coma más cercana a la mitad
-        while len(p) > 220:
+        while len(p) > 235:
             comas = [m.start() for m in re.finditer(r',\s', p)]
             if not comas:
                 break
@@ -56,18 +56,31 @@ def frases(texto: str) -> list[str]:
 
 
 def velocidad(f: str) -> float:
-    """Ritmo variable: lo breve y lo que pide atención va más despacio."""
-    n = len(f.split())
-    v = 1.0
-    if n <= 5:
-        v = 0.9
-    elif f.strip().startswith('¿') or f.strip().endswith('?'):
-        v = 0.95
-    elif re.match(r'^(Mira|Observa|Fíjate|Imagina|Respira|Sigue|Ahora|Detente|Escucha)', f.strip()):
-        v = 0.94
-    elif n > 24:
-        v = 1.03
-    return v
+    """Ritmo estable de guía: sólo lo muy breve o las preguntas van apenas más despacio.
+    (Velocidades lejos de 1.0 producen arrastres y titubeos en XTTS.)"""
+    if len(f.split()) <= 6 or f.strip().endswith('?'):
+        return 0.97
+    return 1.0
+
+
+def puntaje(w: np.ndarray, f: str, ritmo: float) -> float:
+    """Menor es mejor. Castiga duración anómala (titubeos, repeticiones, palabras
+    alargadas) y silencios largos a mitad de la frase (cortes abruptos)."""
+    esperado = len(f) / ritmo
+    dur = len(w) / SR
+    p = abs(np.log(dur / esperado))
+    h = int(SR * 0.02)
+    marcos = len(w) // h
+    if marcos < 10:
+        return 9.0
+    rms = np.sqrt(np.mean(w[: marcos * h].reshape(marcos, h) ** 2, axis=1))
+    callado = rms < 0.06 * np.percentile(rms, 90)
+    racha = 0
+    for c in callado[5:-5]:
+        racha = racha + 1 if c else 0
+        if racha == 17:  # 0.34 s de silencio dentro de la frase
+            p += 0.5
+    return float(p)
 
 
 def recortar(w: np.ndarray) -> np.ndarray:
@@ -129,6 +142,7 @@ def main() -> None:
     )
 
     pausas = cargar_pausas()
+    ritmo, ritmos = 16.0, []  # caracteres por segundo, se ajusta con lo generado
     for t in textos:
         inicio = time.time()
         lista = frases(t['texto'])
@@ -136,25 +150,38 @@ def main() -> None:
         trozos = []
         desde_respiro = 0
         for i, f in enumerate(lista):
-            out = modelo.inference(
-                f, 'es', gpt, voz,
-                temperature=0.78, top_p=0.9, top_k=60, repetition_penalty=9.0,
-                speed=velocidad(f), enable_text_splitting=False,
-            )
-            w = recortar(np.asarray(out['wav'], dtype=np.float32))
+            mejor, mejor_p = None, 99.0
+            for intento in range(4):
+                out = modelo.inference(
+                    f, 'es', gpt, voz,
+                    temperature=0.55, top_p=0.8, top_k=40, repetition_penalty=12.0,
+                    length_penalty=1.0, speed=velocidad(f), enable_text_splitting=False,
+                )
+                cand = recortar(np.asarray(out['wav'], dtype=np.float32))
+                pc = puntaje(cand, f, ritmo)
+                if pc < mejor_p:
+                    mejor, mejor_p = cand, pc
+                if mejor_p < 0.12:
+                    break
+            if mejor_p < 0.3:
+                ritmos.append(len(f) / (len(mejor) / SR))
+                ritmo = float(np.median(ritmos[-40:]))
+            if mejor_p >= 0.3:
+                print(f'   ! frase dudosa ({mejor_p:.2f}): {f}', flush=True)
+            w = mejor
             trozos.append(w)
             if i == len(lista) - 1:
                 break
             # pausa según la puntuación y el peso de lo que viene
             sig = lista[i + 1]
-            dur = {'?': 0.75, '!': 0.7, ':': 0.45, ';': 0.5}.get(f.rstrip()[-1], 0.55)
+            dur = {'?': 0.7, '!': 0.65}.get(f.rstrip()[-1], 0.55)
             if f.rstrip().endswith(','):
-                dur = 0.3
+                dur = 0.2  # corte de oración larga: casi continuo
             if len(f.split()) <= 5 or len(sig.split()) <= 5:
-                dur += 0.25  # frases cortas: dejar que respiren
-            dur += rng.uniform(-0.08, 0.12)
+                dur += 0.15  # frases cortas: un respiro breve
+            dur += rng.uniform(-0.05, 0.08)
             desde_respiro += len(f.split())
-            respira = desde_respiro >= 22 and dur >= 0.5
+            respira = desde_respiro >= 22 and dur >= 0.5 and not f.rstrip().endswith(',')
             if respira:
                 desde_respiro = 0
                 dur = max(dur, 0.75)
