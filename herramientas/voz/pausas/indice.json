@@ -1,0 +1,98 @@
+[
+ {
+  "archivo": "00.wav",
+  "dur": 1.02,
+  "tipo": "respiro",
+  "db": -54.0
+ },
+ {
+  "archivo": "01.wav",
+  "dur": 0.3,
+  "tipo": "respiro",
+  "db": -48.0
+ },
+ {
+  "archivo": "02.wav",
+  "dur": 0.6,
+  "tipo": "silencio",
+  "db": -58.9
+ },
+ {
+  "archivo": "03.wav",
+  "dur": 1.22,
+  "tipo": "silencio",
+  "db": -57.1
+ },
+ {
+  "archivo": "04.wav",
+  "dur": 0.86,
+  "tipo": "respiro",
+  "db": -53.9
+ },
+ {
+  "archivo": "05.wav",
+  "dur": 0.76,
+  "tipo": "respiro",
+  "db": -50.4
+ },
+ {
+  "archivo": "06.wav",
+  "dur": 1.02,
+  "tipo": "respiro",
+  "db": -53.3
+ },
+ {
+  "archivo": "07.wav",
+  "dur": 0.38,
+  "tipo": "silencio",
+  "db": -64.7
+ },
+ {
+  "archivo": "08.wav",
+  "dur": 0.4,
+  "tipo": "silencio",
+  "db": -51.3
+ },
+ {
+  "archivo": "09.wav",
+  "dur": 0.9,
+  "tipo": "respiro",
+  "db": -55.2
+ },
+ {
+  "archivo": "10.wav",
+  "dur": 0.38,
+  "tipo": "respiro",
+  "db": -46.4
+ },
+ {
+  "archivo": "11.wav",
+  "dur": 0.3,
+  "tipo": "silencio",
+  "db": -54.0
+ },
+ {
+  "archivo": "12.wav",
+  "dur": 1.14,
+  "tipo": "silencio",
+  "db": -57.4
+ },
+ {
+  "archivo": "13.wav",
+  "dur": 0.32,
+  "tipo": "respiro",
+  "db": -45.2
+ },
+ {
+  "archivo": "14.wav",
+  "dur": 0.46,
+  "tipo": "silencio",
+  "db": -58.5
+ },
+ {
+  "archivo": "15.wav",
+  "dur": 0.52,
+  "tipo": "respiro",
+  "db": -46.2
+ }
+]
