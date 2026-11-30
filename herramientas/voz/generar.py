@@ -154,7 +154,7 @@ def main() -> None:
             for intento in range(4):
                 out = modelo.inference(
                     f, 'es', gpt, voz,
-                    temperature=0.55, top_p=0.8, top_k=40, repetition_penalty=12.0,
+                    temperature=0.68, top_p=0.85, top_k=50, repetition_penalty=11.0,
                     length_penalty=1.0, speed=velocidad(f), enable_text_splitting=False,
                 )
                 cand = recortar(np.asarray(out['wav'], dtype=np.float32))
