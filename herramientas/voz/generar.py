@@ -59,8 +59,8 @@ def velocidad(f: str) -> float:
     """Ritmo estable de guía: sólo lo muy breve o las preguntas van apenas más despacio.
     (Velocidades lejos de 1.0 producen arrastres y titubeos en XTTS.)"""
     if len(f.split()) <= 6 or f.strip().endswith('?'):
-        return 0.97
-    return 1.0
+        return 0.99
+    return 1.03  # paso seguro de guía
 
 
 def puntaje(w: np.ndarray, f: str, ritmo: float) -> float:
@@ -152,6 +152,12 @@ def ecualizacion(wav: np.ndarray, ref: np.ndarray) -> str:
     dif[0] += 1.0  # un poco más de cuerpo en graves-medios
     filtros = [f'equalizer=f={fc}:t=q:w=1:g={g:.1f}' for (_, _, fc), g in zip(BANDAS, dif) if abs(g) > 0.5]
     filtros += ['lowpass=f=8000', 'deesser=i=0.3']
+    # vibración del vocoder: reducción de ruido suave; fuerza de narración: compresión
+    # que sostiene la voz, cuerpo en graves y una sala pequeña que la vuelve natural
+    filtros += ['afftdn=nr=8:nf=-40',
+                'acompressor=threshold=-22dB:ratio=3:attack=8:release=160:makeup=2',
+                'equalizer=f=180:t=q:w=1:g=1.5',
+                'aecho=0.9:0.7:23|41:0.10|0.06']
     return ','.join(filtros)
 
 
@@ -198,7 +204,7 @@ def main() -> None:
             for intento in range(4):
                 out = modelo.inference(
                     f, 'es', gpt, voz,
-                    temperature=0.68, top_p=0.85, top_k=50, repetition_penalty=11.0,
+                    temperature=0.72, top_p=0.85, top_k=50, repetition_penalty=11.0,
                     length_penalty=1.0, speed=velocidad(f), enable_text_splitting=False,
                 )
                 cand = recortar(np.asarray(out['wav'], dtype=np.float32))
@@ -238,7 +244,7 @@ def main() -> None:
             sf.write(tmp.name, wav, SR)
             subprocess.run(
                 ['ffmpeg', '-y', '-loglevel', 'error', '-i', tmp.name,
-                 '-af', ecualizacion(wav, ref) + ',loudnorm=I=-17:TP=-1.5', '-ar', '44100', '-ac', '1', '-b:a', '96k', destino],
+                 '-af', ecualizacion(wav, ref) + ',loudnorm=I=-16:TP=-1.5', '-ar', '44100', '-ac', '1', '-b:a', '96k', destino],
                 check=True,
             )
         dur = len(wav) / SR
