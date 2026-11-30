@@ -1,0 +1,198 @@
+[
+ {
+  "archivo": "salas/00/bienvenida.mp3",
+  "texto": "Bienvenido a Del fuego al lienzo, un museo de arte gastronómico. En doce salas vas a recorrer cómo ha cambiado la forma de presentar los alimentos, desde la piedra caliente junto a la hoguera hasta el plato blanco de la alta cocina. ¿Estás listo para comenzar la visita guiada?"
+ },
+ {
+  "archivo": "salas/00/despedida.mp3",
+  "texto": "Llegamos al final del recorrido. Del fuego al lienzo: del alimento colocado sobre una piedra al plato construido como una obra. Gracias por tu visita, y buen provecho."
+ },
+ {
+  "archivo": "salas/01/audioguia.mp3",
+  "texto": "Bienvenido al origen. Antes de los platos, antes de la mesa, hubo fuego. Mira la losa de piedra volcánica: es el primer soporte de la historia. Ahora sigue la diagonal de la costilla. Esa línea es el centro de todo, como lo fue la pieza de caza para el grupo que se reunía alrededor de la hoguera. Observa los tubérculos dispersos del otro lado: equilibran el peso sin ordenarse, igual que los restos de un fuego que se apaga. La paleta es la de las cuevas: ocre, rojo y negro de carbón. Nada está disfrazado. El alimento se muestra tal como es, con la huella del fuego en su superficie. Aquí comienza el montaje: no en el plato, sino en el lugar donde comer se volvió un acto compartido."
+ },
+ {
+  "archivo": "salas/01/pregunta.mp3",
+  "texto": "Así termina esta sala. ¿Quieres pasar a la Sala 2, Mesopotamia? Si prefieres, quédate un momento y mira los objetos de esta época."
+ },
+ {
+  "archivo": "salas/01/dato-1.mp3",
+  "texto": "Las pinturas de las cuevas se hicieron a la luz de pequeñas lámparas de piedra que quemaban grasa animal con una mecha vegetal. Solo en Lascaux se encontraron más de cien. Sin ese fuego portátil, el arte rupestre no existiría."
+ },
+ {
+  "archivo": "salas/01/dato-2.mp3",
+  "texto": "Antes de la cerámica también se cocía en líquido: se calentaban piedras en la hoguera y se echaban dentro de pieles o recipientes de corteza con agua. El agua hervía sin poner nada al fuego."
+ },
+ {
+  "archivo": "salas/02/audioguia.mp3",
+  "texto": "Estás en la tierra entre dos ríos, donde la cocina se escribió por primera vez. Mira la placa de arcilla: el mismo material de las tablillas que guardaron las recetas más antiguas del mundo. Lee la obra como un friso, de arriba abajo. Cada franja es un registro, igual que en el Estandarte de Ur, donde el rey ocupa el nivel superior del banquete. En el centro, el cordero guisado con cebolla, ajo y comino. Arriba y abajo, dátiles y cebada repiten un ritmo regular, casi como una escritura. Al final, una pequeña elevación escalonada recuerda al zigurat. En esta sala el montaje aprende a ordenar: ya no se trata sólo de mostrar el alimento, sino de organizarlo en niveles que expresan jerarquía."
+ },
+ {
+  "archivo": "salas/02/pregunta.mp3",
+  "texto": "Así termina esta sala. ¿Quieres pasar a la Sala 3, Egipto? Si prefieres, quédate un momento y mira los objetos de esta época."
+ },
+ {
+  "archivo": "salas/02/dato-1.mp3",
+  "texto": "Es el recetario más antiguo que se conoce. Tres tablillas de arcilla en escritura cuneiforme reúnen unas veinticinco recetas, casi todas guisos de carne con cebolla, ajo, puerro y comino, los mismos sabores del Registro de Ur."
+ },
+ {
+  "archivo": "salas/02/dato-2.mp3",
+  "texto": "La cerveza mesopotámica era espesa y se bebía con cañas desde una vasija compartida para no tragar los restos del grano. En la tumba de la reina Puabi apareció una pajilla de oro y lapislázuli."
+ },
+ {
+  "archivo": "salas/03/audioguia.mp3",
+  "texto": "Estás frente a un altar. En Egipto, la comida no era sólo para los vivos: alimentaba la eternidad. Mira la obra de frente, como se miraban las ofrendas en las tumbas. Empieza por la base ancha de pan y sube despacio. Cada capa repite la anterior, a izquierda y derecha, en simetría perfecta. Así se apilaban los alimentos en las mesas de piedra pintadas en Tebas. Ahora detente en el remate dorado. El oro era la piel de los dioses, y aquí corona la construcción. Fíjate en el soporte azul: es el color del Nilo, el río que hacía posible esta abundancia. En esta sala el montaje se levanta por primera vez. El alimento ya no sólo se coloca: se construye hacia arriba, con un orden que es sagrado."
+ },
+ {
+  "archivo": "salas/03/pregunta.mp3",
+  "texto": "Así termina esta sala. ¿Quieres pasar a la Sala 4, China antigua? Si prefieres, quédate un momento y mira los objetos de esta época."
+ },
+ {
+  "archivo": "salas/03/dato-1.mp3",
+  "texto": "En la tumba de Tutankamón había más de cuarenta estuches de madera con cortes de carne y aves momificados, preparados para que el rey comiera en la eternidad. La ofrenda no era un símbolo: era comida de verdad."
+ },
+ {
+  "archivo": "salas/03/dato-2.mp3",
+  "texto": "Los constructores de las pirámides de Guiza cobraban en pan y cerveza. Junto a sus barrios se encontraron panaderías con moldes cónicos de cerámica, donde la masa se cocía en grandes cantidades cada día."
+ },
+ {
+  "archivo": "salas/04/audioguia.mp3",
+  "texto": "Respira. Imagina el aroma del vapor que flota en este pabellón. En la China antigua, el vapor era parte del espectáculo: velo, movimiento y aroma. Ahora mira el plato de laca negra. Los dumplings se reúnen al centro, translúcidos, y el borde oscuro del plato los enmarca como un vacío que también compone. Sigue el anillo de perlas: cada color es un sabor distinto, dulce, ácido, amargo, picante y salado, porque la armonía exigía equilibrarlos todos. Entre ellas, las hojas verdes evocan el jade. Observa el tamaño de cada pieza, exacto para un bocado. Confucio no comía lo que no estaba bien cortado. En esta sala el montaje aprende el equilibrio de los opuestos y el valor del espacio vacío, una idea que la alta cocina retomaría siglos después."
+ },
+ {
+  "archivo": "salas/04/pregunta.mp3",
+  "texto": "Así termina esta sala. ¿Quieres pasar a la Sala 5, Los hebreos? Si prefieres, quédate un momento y mira los objetos de esta época."
+ },
+ {
+  "archivo": "salas/04/dato-1.mp3",
+  "texto": "El ding era un caldero ritual de tres patas. Su número marcaba el rango: según los textos rituales, el rey usaba nueve, un noble siete y un letrado tres o uno. La cocina servía para ordenar la sociedad."
+ },
+ {
+  "archivo": "salas/04/dato-2.mp3",
+  "texto": "Los palillos más antiguos que se conocen son de bronce y salieron de las ruinas de Yinxu, la capital Shang. Al principio servían para cocinar y alcanzar la comida en el caldero; después pasaron a la mesa."
+ },
+ {
+  "archivo": "salas/05/audioguia.mp3",
+  "texto": "En esta sala, la belleza no está en el adorno. Está en el significado. Mira la gran losa de piedra caliza: casi toda vacía. Se elegía la piedra porque no transmitía impureza ritual. En el centro está la matzá, pan sin levadura, plano y sencillo, porque recuerda una huida que no dio tiempo a que la masa creciera. Sobre ella, la reducción de cordero dibuja una espiral. Síguela hasta el centro. Ahí está el jaroset de manzana y dátil, que recuerda el barro de los ladrillos, y a su lado el verde del rábano picante, que evoca las hierbas amargas de la esclavitud. Nada sobra. Aquí el montaje se vuelve narración: cada alimento cuenta una parte de la historia, igual que esta audioguía te la cuenta a ti."
+ },
+ {
+  "archivo": "salas/05/pregunta.mp3",
+  "texto": "Así termina esta sala. ¿Quieres pasar a la Sala 6, Persia? Si prefieres, quédate un momento y mira los objetos de esta época."
+ },
+ {
+  "archivo": "salas/05/dato-1.mp3",
+  "texto": "En las casas de Jerusalén del siglo primero se usaban tazas y jarras de piedra caliza porque, según la ley ritual, la piedra no contrae impureza. Por eso la obra de esta sala se sirve sobre una losa de piedra."
+ },
+ {
+  "archivo": "salas/05/dato-2.mp3",
+  "texto": "Para que la masa no fermente, la matzá debe estar amasada y horneada en menos de dieciocho minutos. Es un pan hecho contra el reloj, en memoria de una salida tan rápida que no dio tiempo a que el pan creciera."
+ },
+ {
+  "archivo": "salas/06/audioguia.mp3",
+  "texto": "Bienvenido al paraíso. La palabra viene del persa y significa jardín cercado. Mira la bandeja de plata: refleja la luz y multiplica cada color. En el centro se levanta una cúpula de arroz teñido con azafrán, dorada como el poder del rey de reyes y coronada con pétalos de rosa. Ahora gira la mirada alrededor. Un anillo de colores la rodea y se repite: rojo de granada, verde de pistacho, blanco de agua de rosas y el marrón del cordero especiado. Es un jardín en miniatura, ordenado alrededor de un centro, como los jardines persas con su fuente. Aquí el color ya no es casual: se elige para deslumbrar. En esta sala el montaje descubre el lujo como lenguaje. La abundancia se ordena para que quien la mire entienda, de inmediato, quién la ofrece."
+ },
+ {
+  "archivo": "salas/06/pregunta.mp3",
+  "texto": "Así termina esta sala. ¿Quieres pasar a la Sala 7, Grecia clásica? Si prefieres, quédate un momento y mira los objetos de esta época."
+ },
+ {
+  "archivo": "salas/06/dato-1.mp3",
+  "texto": "En la corte persa se bebía en ritones, copas de oro con forma de animal. Según los cronistas griegos, la mesa del rey alimentaba a miles de personas cada día, y el banquete era la prueba visible de su poder."
+ },
+ {
+  "archivo": "salas/06/dato-2.mp3",
+  "texto": "Miles de tablillas de arcilla de Persépolis registran las raciones de la corte: cuánta cebada, vino, harina o carne recibía cada trabajador y cada noble. Son la contabilidad de un banquete imperial."
+ },
+ {
+  "archivo": "salas/07/audioguia.mp3",
+  "texto": "Aquí la mesa se vuelve conversación. En Grecia, el ideal era la medida: nada en exceso. Mira el plato de cerámica terracota y negra. En el centro hay una pequeña concavidad, como la de los platos de pescado griegos, que guardaba la salsa. Hoy guarda un gel de vino tinto, el punto donde todo converge. Ahora sigue la espiral del pescado curado, pieza por pieza, cada una un poco más pequeña que la anterior, hasta llegar al centro. Es una lectura moderna de la proporción, la armonía que asociamos con el arte clásico. Fíjate en la frescura: aceite, aceituna, higo, queso. Nada pesado. En esta sala el montaje se vuelve íntimo y proporcionado, pensado para un comensal reclinado que mira de cerca su propio plato."
+ },
+ {
+  "archivo": "salas/07/pregunta.mp3",
+  "texto": "Así termina esta sala. ¿Quieres pasar a la Sala 8, Roma imperial? Si prefieres, quédate un momento y mira los objetos de esta época."
+ },
+ {
+  "archivo": "salas/07/dato-1.mp3",
+  "texto": "Con esta copa ancha y plana se jugaba al cótabo: los invitados, recostados, lanzaban las últimas gotas de vino hacia un blanco. El simposio mezclaba bebida, juego, música y conversación."
+ },
+ {
+  "archivo": "salas/07/dato-2.mp3",
+  "texto": "Los platos de pescado griegos tenían una pequeña concavidad al centro para guardar la salsa, y se pintaban con peces y mariscos. La obra de esta sala retoma esa forma para su gel de vino."
+ },
+ {
+  "archivo": "salas/08/audioguia.mp3",
+  "texto": "Prepárate para la sorpresa. En Roma, la cena era teatro. Mira el centro de la bandeja de plata: parece un huevo gigante, con la yema escurriendo por un costado. No lo es. Es espuma de queso, y la yema lleva garum, la salsa fermentada de pescado que daba sabor a todo el imperio. Ahora recorre el anillo que lo rodea: rodajas de ave rellena, frutas y hongos en abundancia. Acércate y duda de todo, porque en la mesa romana lo que parecía fruta podía ser paté. El engaño era parte del placer. Fíjate en la plata labrada y en los comensales reclinados al fondo. En esta sala el montaje aprende a impactar. El comensal se vuelve espectador, y el plato, una puesta en escena pensada para provocar asombro."
+ },
+ {
+  "archivo": "salas/08/pregunta.mp3",
+  "texto": "Así termina esta sala. ¿Quieres pasar a la Sala 9, Edad Media? Si prefieres, quédate un momento y mira los objetos de esta época."
+ },
+ {
+  "archivo": "salas/08/dato-1.mp3",
+  "texto": "El garum, salsa de pescado fermentado, daba sabor a todo el imperio. En Pompeya, el comerciante Umbricio Escauro vendía el suyo en ánforas con etiquetas pintadas que anunciaban su calidad."
+ },
+ {
+  "archivo": "salas/08/dato-2.mp3",
+  "texto": "Los romanos engordaban lirones en el glirario, una vasija de barro con rampas y agujeros de aire, para servirlos como manjar con miel y semillas de amapola. Era un plato de lujo en las cenas de impacto."
+ },
+ {
+  "archivo": "salas/09/audioguia.mp3",
+  "texto": "Entras al gran salón del señor. Aquí el banquete se construye como una fortaleza. Mira la base: es pan tostado. En la Edad Media, una rebanada de pan duro servía de plato y, al terminar, se daba a los pobres. Sobre ella descansa el venado, porque la caza era privilegio de la nobleza. Ahora sube por la torre de hojaldre hasta las almenas. Es un castillo comestible. Observa las plumas de cacao que se abren en abanico: recuerdan a los pavos reales que se servían vestidos con su propio plumaje. Fíjate en los colores: amarillo, verde, rojo y oro, los mismos de los escudos de armas. En esta sala el montaje se vuelve arquitectura del poder. El alimento ya no sólo se apila: se edifica."
+ },
+ {
+  "archivo": "salas/09/pregunta.mp3",
+  "texto": "Así termina esta sala. ¿Quieres pasar a la Sala 10, Mesoamérica? Si prefieres, quédate un momento y mira los objetos de esta época."
+ },
+ {
+  "archivo": "salas/09/dato-1.mp3",
+  "texto": "En el banquete medieval, un gran salero en forma de barco marcaba el lugar del señor. Sentarse por encima o por debajo de la sal indicaba el rango de cada invitado."
+ },
+ {
+  "archivo": "salas/09/dato-2.mp3",
+  "texto": "Como se comía con los dedos y se compartían las fuentes, lavarse las manos era parte del protocolo. El agua se servía desde aguamaniles de bronce con forma de león, de caballo o de caballero."
+ },
+ {
+  "archivo": "salas/10/audioguia.mp3",
+  "texto": "Estás frente a un cosmos. En Mesoamérica, el mundo tenía cuatro rumbos y un centro, y así se ordenaban los altares. Mira el centro de la obra: un disco de tortilla de maíz azul. Según el Popol Vuh, los primeros seres humanos fueron hechos de masa de maíz. Sobre la tortilla corre un trazo de mole negro. Ahora sigue el anillo de flores de calabaza que la rodea, como rumbos que irradian desde el centro. Fíjate en la espuma de cacao: se vertía desde lo alto porque la espuma era lo más valioso de la bebida. Observa el barro negro que sostiene la obra y el humo de copal al fondo. En esta sala aparece una idea única en la historia del montaje: el soporte también se come. Plato, cuchara y alimento son lo mismo."
+ },
+ {
+  "archivo": "salas/10/pregunta.mp3",
+  "texto": "Así termina esta sala. ¿Quieres pasar a la Sala 11, Renacimiento? Si prefieres, quédate un momento y mira los objetos de esta época."
+ },
+ {
+  "archivo": "salas/10/dato-1.mp3",
+  "texto": "Un vaso maya de Río Azul lleva pintado el glifo kakaw, y en su interior se encontraron restos químicos de cacao. Es una de las pruebas de que la bebida de cacao se servía en vasijas propias, con nombre."
+ },
+ {
+  "archivo": "salas/10/dato-2.mp3",
+  "texto": "El maíz nixtamalizado se molía cada día en el metate, una piedra con tres patas. Moler la masa para las tortillas podía ocupar varias horas de la jornada: el plato empezaba mucho antes del fuego."
+ },
+ {
+  "archivo": "salas/11/audioguia.mp3",
+  "texto": "Detente un momento a la distancia, como frente a un cuadro. En el Renacimiento, la mesa se pensaba igual que una pintura. Mira de dónde viene la luz: entra por un solo lado y deja el fondo en sombra. Es el claroscuro de los bodegones. Ahora busca el centro. La torre de cardo, coronada por higo y durazno, es el punto más alto y atrae tu mirada. A partir de ella, la composición desciende: el pan de masa madre a un lado y los cubos de membrillo al otro, ordenados como bloques de arquitectura. Observa el brillo de la fruta lacada frente a la corteza del pan. Nada está al azar. En esta sala el montaje se vuelve pictórico. El alimento se dispone para ser contemplado desde un punto de vista, como una obra de arte."
+ },
+ {
+  "archivo": "salas/11/pregunta.mp3",
+  "texto": "Así termina esta sala. ¿Quieres pasar a la Sala 12, Edad Moderna? Si prefieres, quédate un momento y mira los objetos de esta época."
+ },
+ {
+  "archivo": "salas/11/dato-1.mp3",
+  "texto": "El cocinero de los papas publicó un tratado con grabados de cocinas, utensilios y uno de los primeros tenedores dibujados. La cocina renacentista se pensó también como un saber que se imprime y se ilustra."
+ },
+ {
+  "archivo": "salas/11/dato-2.mp3",
+  "texto": "La credenza renacentista exhibía platos de mayólica pintados con escenas mitológicas que no se usaban para comer: eran para ser vistos. La vajilla se volvió pintura, igual que el bodegón."
+ },
+ {
+  "archivo": "salas/12/audioguia.mp3",
+  "texto": "Llegas al final del recorrido, y la sala se vuelve blanca. Aquí la historia del montaje se resume en un solo plato. Mira primero la columna de la izquierda. Es un homenaje a Carême, el cocinero que decía que la pastelería era una rama de la arquitectura y levantaba templos de azúcar. Ahora desliza la mirada hacia la derecha: un pescado con beurre blanc y tres verduras torneadas, casi solos sobre la porcelana. Ese vacío es intencional. Con el servicio a la rusa, la atención pasó de la mesa entera al plato individual, y la nouvelle cuisine llevó esa idea al extremo. Recuerda la losa de piedra de la primera sala. Del alimento colocado sobre una superficie llegamos al alimento construido dentro de un espacio. Ese es el arte del montaje."
+ },
+ {
+  "archivo": "salas/12/dato-1.mp3",
+  "texto": "Carême copiaba grabados de arquitectura en la Biblioteca Nacional de París y los convertía en templos, ruinas y pabellones de azúcar. Decía que la pastelería era la rama principal de la arquitectura."
+ },
+ {
+  "archivo": "salas/12/dato-2.mp3",
+  "texto": "El príncipe ruso Kurakin sorprendió a París sirviendo los platos uno tras otro, ya emplatados, en lugar de poner todo en la mesa a la vez. Con ese cambio nació el plato individual que hoy llamamos emplatado."
+ }
+]

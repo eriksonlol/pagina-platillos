@@ -1,0 +1,61 @@
+# Genera la narración con la voz clonada de la guía y la sube a la rama.
+# Se lanza a mano (Actions → Generar voz → Run workflow). "filtro" limita a ciertos
+# archivos, por ejemplo "00/bienvenida 01/audioguia"; vacío genera todo.
+name: Generar voz
+
+on:
+  workflow_dispatch:
+    inputs:
+      filtro:
+        description: 'Archivos a generar (vacío = todos)'
+        required: false
+        default: ''
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: voz
+  cancel-in-progress: false
+
+jobs:
+  voz:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    env:
+      COQUI_TOS_AGREED: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Modelo en caché
+        uses: actions/cache@v4
+        with:
+          path: ~/.local/share/tts
+          key: xtts-v2
+      - name: Instalar
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          pip install -q torch==2.8.0 torchaudio==2.8.0 --index-url https://download.pytorch.org/whl/cpu
+          pip install -q coqui-tts soundfile
+      - name: Generar
+        run: python herramientas/voz/generar.py ${{ github.event.inputs.filtro }}
+      - name: Guardar audios como artefacto
+        uses: actions/upload-artifact@v4
+        with:
+          name: voz
+          path: public/salas/**/*.mp3
+      - name: Subir a la rama y publicar
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/salas
+          git diff --cached --quiet && exit 0
+          git commit -m "Narración con la voz de la guía"
+          git pull --rebase origin ${{ github.ref_name }}
+          git push origin HEAD:${{ github.ref_name }}
+          gh workflow run publicar.yml --ref ${{ github.ref_name }}

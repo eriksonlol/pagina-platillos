@@ -5,12 +5,12 @@ import { getEstado, setEstado, useEstado } from '../lib/store'
 import { cuandoTermine, detener, reproducirTexto } from '../lib/audioguia'
 import { reproducirGuiado } from '../lib/recorrido'
 import { irASala } from '../lib/navegacion'
+import { BIENVENIDA, DESPEDIDA, textoPregunta } from '../data/narracion'
 
 // Visita guiada automática: da la bienvenida, pregunta si comenzar y, al terminar
 // cada sala, pregunta si pasar a la siguiente.
 
-export const BIENVENIDA =
-  'Bienvenido a Del fuego al lienzo, un museo de arte gastronómico. En doce salas vas a recorrer cómo ha cambiado la forma de presentar los alimentos, desde la piedra caliente junto a la hoguera hasta el plato blanco de la alta cocina. ¿Estás listo para comenzar la visita guiada?'
+const dos = (n: number) => String(n).padStart(2, '0')
 
 export function Preguntas({ sala }: { sala: Sala }) {
   const pregunta = useEstado((e) => e.pregunta)
@@ -21,7 +21,15 @@ export function Preguntas({ sala }: { sala: Sala }) {
     () =>
       cuandoTermine((eraGuiado) => {
         const e = getEstado()
-        if (e.visita && eraGuiado) setEstado({ pregunta: e.sala < salas.length ? 'siguiente' : 'fin' })
+        if (!e.visita || !eraGuiado) return
+        const hay = e.sala < salas.length
+        setEstado({ pregunta: hay ? 'siguiente' : 'fin' })
+        // la guía hace la pregunta en voz alta
+        setTimeout(() => {
+          if (getEstado().pregunta === null) return
+          if (hay) reproducirTexto(textoPregunta(e.sala), `salas/${dos(e.sala)}/pregunta.mp3`, 'La guía pregunta')
+          else reproducirTexto(DESPEDIDA, 'salas/00/despedida.mp3', 'Despedida')
+        }, 500)
       }),
     [],
   )
@@ -39,10 +47,12 @@ export function Preguntas({ sala }: { sala: Sala }) {
     setEstado({ visita: false, pregunta: null })
   }
   const seguir = () => {
+    detener()
     setEstado({ pregunta: null })
     irASala(siguiente.numero, true)
   }
   const reiniciar = () => {
+    detener()
     setEstado({ pregunta: null, visita: false })
     irASala(1)
   }
@@ -65,7 +75,7 @@ export function Preguntas({ sala }: { sala: Sala }) {
           <p className="pregunta__texto">¿Quieres pasar a la Sala {siguiente.numero}, {siguiente.nombre}?</p>
           <div className="pregunta__botones">
             <button className="boton-flotante boton-flotante--lleno" onClick={seguir}>Pasar a la siguiente sala</button>
-            <button className="boton-flotante" onClick={() => setEstado({ pregunta: null, panel: 'objetos' })}>Ver los objetos de esta sala</button>
+            <button className="boton-flotante" onClick={() => { detener(); setEstado({ pregunta: null, panel: 'objetos' }) }}>Ver los objetos de esta sala</button>
             <button className="boton-flotante" onClick={explorar}>Quedarme aquí</button>
           </div>
         </>
