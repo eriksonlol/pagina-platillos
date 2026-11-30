@@ -133,6 +133,21 @@ def main() -> None:
     textos = json.load(open(os.path.join(AQUI, 'textos.json'), encoding='utf-8'))
     if filtros:
         textos = [t for t in textos if any(f in t['archivo'] for f in filtros)]
+    # reparto entre máquinas: PARTE=i, PARTES=n (cargas parecidas por longitud de texto)
+    partes = int(os.environ.get('PARTES', '1'))
+    if partes > 1:
+        parte = int(os.environ['PARTE'])
+        cargas = [0] * partes
+        mias = []
+        for t in sorted(textos, key=lambda t: -len(t['texto'])):
+            k = cargas.index(min(cargas))
+            cargas[k] += len(t['texto'])
+            if k == parte:
+                mias.append(t)
+        textos = mias
+    if not textos:
+        print('nada que generar en esta parte')
+        return
     print(f'{len(textos)} audios por generar', flush=True)
 
     api = TTS('tts_models/multilingual/multi-dataset/xtts_v2').to('cpu')
@@ -188,7 +203,7 @@ def main() -> None:
             nivel = float(np.sqrt(np.mean(w ** 2)) + 1e-6)
             trozos.append(pausa(pausas, dur, respira, nivel, rng))
         wav = np.concatenate(trozos)
-        destino = os.path.join(RAIZ, 'public', t['archivo'])
+        destino = os.path.join(RAIZ, os.environ.get('SALIDA', 'public'), t['archivo'])
         os.makedirs(os.path.dirname(destino), exist_ok=True)
         with tempfile.NamedTemporaryFile(suffix='.wav') as tmp:
             sf.write(tmp.name, wav, SR)

@@ -1,6 +1,7 @@
 # Genera la narración con la voz clonada de la guía y la sube a la rama.
 # Se lanza a mano (Actions → Generar voz → Run workflow). "filtro" limita a ciertos
 # archivos, por ejemplo "00/bienvenida 01/audioguia"; vacío genera todo.
+# El trabajo se reparte en 8 máquinas y al final se juntan los audios.
 name: Generar voz
 
 on:
@@ -23,8 +24,15 @@ jobs:
   voz:
     runs-on: ubuntu-latest
     timeout-minutes: 340
+    strategy:
+      fail-fast: false
+      matrix:
+        parte: [0, 1, 2, 3, 4, 5, 6, 7]
     env:
       COQUI_TOS_AGREED: '1'
+      PARTES: '8'
+      PARTE: ${{ matrix.parte }}
+      SALIDA: salida
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -42,11 +50,23 @@ jobs:
           pip install -q coqui-tts==0.28.0 transformers==5.20.2 soundfile six
       - name: Generar
         run: python herramientas/voz/generar.py ${{ github.event.inputs.filtro }}
-      - name: Guardar audios como artefacto
+      - name: Guardar audios
         uses: actions/upload-artifact@v4
         with:
-          name: voz
-          path: public/salas/**/*.mp3
+          name: voz-${{ matrix.parte }}
+          path: salida/
+          if-no-files-found: ignore
+
+  subir:
+    needs: voz
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: voz-*
+          merge-multiple: true
+          path: public/
       - name: Subir a la rama y publicar
         env:
           GH_TOKEN: ${{ github.token }}
