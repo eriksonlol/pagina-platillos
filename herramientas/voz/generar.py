@@ -154,10 +154,10 @@ def ecualizacion(wav: np.ndarray, ref: np.ndarray) -> str:
     filtros += ['lowpass=f=8000', 'deesser=i=0.3']
     # vibración del vocoder: reducción de ruido suave; fuerza de narración: compresión
     # que sostiene la voz, cuerpo en graves y una sala pequeña que la vuelve natural
-    filtros += ['afftdn=nr=8:nf=-40',
-                'acompressor=threshold=-22dB:ratio=3:attack=8:release=160:makeup=2',
+    filtros += ['afftdn=nr=6:nf=-42',
+                'acompressor=threshold=-22dB:ratio=2.5:attack=10:release=180:makeup=1.5',
                 'equalizer=f=180:t=q:w=1:g=1.5',
-                'aecho=0.9:0.7:23|41:0.10|0.06']
+                'aecho=0.9:0.8:23|41:0.07|0.04']
     return ','.join(filtros)
 
 
@@ -204,7 +204,7 @@ def main() -> None:
             for intento in range(4):
                 out = modelo.inference(
                     f, 'es', gpt, voz,
-                    temperature=0.72, top_p=0.85, top_k=50, repetition_penalty=11.0,
+                    temperature=0.75, top_p=0.85, top_k=50, repetition_penalty=11.0,
                     length_penalty=1.0, speed=velocidad(f), enable_text_splitting=False,
                 )
                 cand = recortar(np.asarray(out['wav'], dtype=np.float32))

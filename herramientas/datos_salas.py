@@ -4,6 +4,9 @@ import json, math, os, sys
 import numpy as np
 from PIL import Image
 
+# Guiones vigentes (con presentación del platillo); si falta uno, se usa el de fichas.json.
+GUIONES = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'guiones.json'), encoding='utf-8'))
+
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 FICHAS = sys.argv[1]
 fichas = json.load(open(FICHAS))
@@ -123,7 +126,7 @@ def sala(n):
     ingr = [i.strip() for i in ingr.replace(' y ', ', ').split(', ') if i.strip()]
     ingr = [i[0].upper() + i[1:] for i in ingr]
     ingr = INGR.get(n, ingr)
-    guion = f['guion'].replace('*', '')
+    guion = GUIONES.get(str(n), f['guion']).replace('*', '')
     nO = ms['nPed'] + 0.035
     T = mundo(W, H, [ms['obra'][0], ms['obra'][1], nO])
     dist = math.hypot(T[0], T[2])
