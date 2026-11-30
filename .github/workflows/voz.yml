@@ -39,7 +39,7 @@ jobs:
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
           pip install -q torch==2.8.0 torchaudio==2.8.0 --index-url https://download.pytorch.org/whl/cpu
-          pip install -q coqui-tts soundfile six
+          pip install -q coqui-tts==0.28.0 transformers==5.20.2 soundfile six
       - name: Generar
         run: python herramientas/voz/generar.py ${{ github.event.inputs.filtro }}
       - name: Guardar audios como artefacto
