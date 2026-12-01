@@ -1,8 +1,9 @@
-import { useEffect, useMemo, useRef } from 'react'
+import { Suspense, useEffect, useMemo, useRef, type ReactNode } from 'react'
 import { useFrame, useLoader, useThree } from '@react-three/fiber'
 import * as THREE from 'three'
 import type { Escena as TEscena, P3, Sala, Vista } from '../data/salas'
 import { getEstado } from '../lib/store'
+import { Vitrinas } from './Vitrinas'
 
 // La sala se levanta en 3D a partir de los renders de Gemini: cada render está
 // partido en capas (muros, pedestal, atril) y cada capa se deforma con su mapa
@@ -84,7 +85,7 @@ function crearHalo() {
   return new THREE.CanvasTexture(c)
 }
 
-function EscenaCapas({ esc, visible, mats }: { esc: TEscena; visible: boolean; mats: THREE.ShaderMaterial[] }) {
+function EscenaCapas({ esc, visible, mats, children }: { esc: TEscena; visible: boolean; mats: THREE.ShaderMaterial[]; children?: ReactNode }) {
   const urls = esc.capas.flatMap((c) => [c.src, c.prof])
   const tex = useLoader(THREE.TextureLoader, urls)
   const capas = useMemo(
@@ -134,6 +135,7 @@ function EscenaCapas({ esc, visible, mats }: { esc: TEscena; visible: boolean; m
       ))}
       {esc.humo && <Humo esc={esc} />}
       {esc.fuego && <Chispas esc={esc} />}
+      {children}
     </group>
   )
 }
@@ -366,7 +368,13 @@ export function Escena({ sala, alFundido }: { sala: Sala; alFundido: (o: number)
     <>
       <color attach="background" args={['#0a0604']} />
       {Object.entries(sala.escenas).map(([id, esc]) => (
-        <EscenaCapas key={id} esc={esc} visible={est.current.escena === id || camara.escena === id} mats={mats} />
+        <EscenaCapas key={id} esc={esc} visible={est.current.escena === id || camara.escena === id} mats={mats}>
+          {id === 'sala' && sala.vitrinas && (
+            <Suspense fallback={null}>
+              <Vitrinas esc={esc} vitrinas={sala.vitrinas} numero={sala.numero} />
+            </Suspense>
+          )}
+        </EscenaCapas>
       ))}
       <Visibilidad sala={sala} />
     </>

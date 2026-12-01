@@ -85,7 +85,8 @@ DECOR = {
 
 # Palabra del guion que enciende cada elemento del platillo (en el orden de capas.py).
 # vitrinas de los objetos de época: dos por sala, a los lados, sobre el piso (px del render)
-VITRINAS = {n: [(290, 600), (1090, 600)] for n in range(2, 13)}
+VITRINAS = {n: [(200, 615), (1080, 615)] for n in range(2, 13)}
+VITRINAS[8] = [(150, 640), (1150, 650)]
 
 PALABRAS = {
  2: ['cordero', 'dátiles', 'cebada', 'guiso'],

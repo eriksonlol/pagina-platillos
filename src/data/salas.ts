@@ -130,7 +130,7 @@ const sala1: Sala =
       { id: 'arco', escena: 'sala', en: [922, 300, 0.38], etiqueta: 'Sala 2 · Mesopotamia', accion: 'sala', sala: 2 },
     ],
     paneles: { vista: 'obra', izq: [515, 478, 0.74], der: [855, 478, 0.74] },
-    vitrinas: [[290, 600, 0.631], [1090, 600, 0.627]],
+    vitrinas: [[200, 615, 0.659], [1080, 615, 0.663]],
     elementos: [
       { en: [700, 345, 0.84], texto: 'Costilla madurada en ceniza vegetal', lado: 'izq', palabra: 'costilla' },
       { en: [1030, 480, 0.86], texto: 'Tubérculos asados en brasa', lado: 'der', palabra: 'tubérculos' },
