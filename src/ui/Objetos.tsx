@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react'
 import type { Sala } from '../data/salas'
 import { objetos } from '../data/datos'
-import { setEstado, useEstado } from '../lib/store'
+import { getEstado, setEstado, useEstado } from '../lib/store'
+import { salas } from '../data/salas'
 import { reproducirTexto } from '../lib/audioguia'
 
 // Mamparas con objetos de la época: imagen, dato curioso y un audio corto propio,
@@ -17,7 +18,11 @@ function Imagen({ src, alt }: { src: string; alt: string }) {
 
 export function Objetos({ sala }: { sala: Sala }) {
   const abierto = useEstado((e) => e.panel === 'objetos')
-  const cerrar = () => setEstado({ panel: null })
+  const cerrar = () => {
+    const e = getEstado()
+    // en la visita guiada, al cerrar los objetos se vuelve a ofrecer la siguiente sala
+    setEstado({ panel: null, ...(e.visita && !e.audio.activo ? { pregunta: e.sala < salas.length ? ('siguiente' as const) : ('fin' as const) } : {}) })
+  }
   const lista = objetos[sala.numero] ?? []
   return (
     <>

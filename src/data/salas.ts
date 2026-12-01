@@ -57,6 +57,8 @@ export type Sala = {
   puntos: Punto[]
   /** Paneles flotantes junto a la obra: anclados a puntos de la sala */
   paneles: { vista: string; izq: P3; der: P3 }
+  /** Dónde se colocan en la sala las dos vitrinas con objetos de la época. */
+  vitrinas?: P3[]
   /** Elementos del platillo señalados en la vista de cerca */
   elementos: Elemento[]
   /** Claves de composición que flotan en la vista de cerca */
@@ -128,12 +130,13 @@ const sala1: Sala =
       { id: 'arco', escena: 'sala', en: [922, 300, 0.38], etiqueta: 'Sala 2 · Mesopotamia', accion: 'sala', sala: 2 },
     ],
     paneles: { vista: 'obra', izq: [515, 478, 0.74], der: [855, 478, 0.74] },
+    vitrinas: [[290, 600, 0.631], [1090, 600, 0.627]],
     elementos: [
-      { en: [700, 345, 0.84], texto: 'Costilla madurada en ceniza vegetal', lado: 'izq', palabra: 'diagonal de la costilla' },
+      { en: [700, 345, 0.84], texto: 'Costilla madurada en ceniza vegetal', lado: 'izq', palabra: 'costilla' },
       { en: [1030, 480, 0.86], texto: 'Tubérculos asados en brasa', lado: 'der', palabra: 'tubérculos' },
-      { en: [430, 565, 0.9], texto: 'Tierra de cacao y carbón activado', lado: 'izq' },
-      { en: [1075, 420, 0.84], texto: 'Hierbas silvestres', lado: 'der' },
-      { en: [780, 515, 0.87], texto: 'Humo de encino', lado: 'der', palabra: 'huella del fuego' },
+      { en: [430, 565, 0.9], texto: 'Tierra de cacao y carbón activado', lado: 'izq', palabra: 'tierra comestible' },
+      { en: [1075, 420, 0.84], texto: 'Hierbas silvestres', lado: 'der', palabra: 'hierbas silvestres' },
+      { en: [780, 515, 0.87], texto: 'Humo de encino', lado: 'der', palabra: 'humo de encino|huella del fuego' },
     ],
     claves: [
       { titulo: 'Punto focal', texto: 'La costilla, en diagonal sobre la losa' },
@@ -144,6 +147,7 @@ const sala1: Sala =
     ],
     guia: [
       { frase: 'Bienvenido al origen', vista: 'sala' },
+      { frase: 'Frente a ti está', vista: 'platillo' },
       { frase: 'Mira la losa', vista: 'obra' },
       { frase: 'Ahora sigue la diagonal', vista: 'platillo' },
       { frase: 'La paleta es la de las cuevas', vista: 'pinturas' },

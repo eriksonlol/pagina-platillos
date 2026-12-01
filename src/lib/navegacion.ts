@@ -11,6 +11,9 @@ export const registrarVelo = (el: HTMLDivElement | null) => (velo = el)
 /** `guiar`: al llegar, la audioguía de la nueva sala arranca sola (visita guiada). */
 export function irASala(n: number, guiar = false) {
   if (n === getEstado().sala) return setEstado({ panel: null, vista: 'sala' })
+  // durante la visita guiada, cualquier cambio de sala (puerta, mapa) sigue guiado
+  guiar = guiar || getEstado().visita
+  setEstado({ pregunta: null })
   detener()
   camara.inclina = null
   if (velo) {

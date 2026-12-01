@@ -20,7 +20,7 @@ export const salasResto: Sala[] = [
       "Pan plano de cebada",
       "Gel de cerveza artesanal"
     ],
-    "guion": "Estás en la tierra entre dos ríos, donde la cocina se escribió por primera vez. La obra se llama Registro de Ur, y reinterpreta un guiso de cordero de las tablillas babilónicas, las recetas escritas más antiguas que conocemos. La acompañan dátiles confitados, cebada inflada, pan plano de cebada y un gel de cerveza, la bebida diaria de Mesopotamia. Mira la placa de arcilla: es el mismo material de aquellas tablillas. Lee la obra como un friso, de arriba abajo. Cada franja es un registro, igual que en el Estandarte de Ur, donde el rey ocupa el nivel superior del banquete. En el centro, el cordero guisado con cebolla, ajo y comino. Arriba y abajo, dátiles y cebada repiten un ritmo regular, casi como una escritura. Al final, una pequeña elevación escalonada recuerda al zigurat. En esta sala el montaje aprende a ordenar: ya no se trata sólo de mostrar el alimento, sino de organizarlo en niveles que expresan jerarquía.",
+    "guion": "Estás en la tierra entre dos ríos, donde la cocina se escribió por primera vez. La obra se llama Registro de Ur, y reinterpreta un guiso de cordero de las tablillas babilónicas, las recetas escritas más antiguas que conocemos. Lo acompañan dátiles confitados, cebada inflada, pan plano y un gel de cerveza, la bebida diaria de Mesopotamia. Mira la placa de arcilla: es el mismo material de aquellas tablillas. Lee la obra de arriba abajo. En el centro, el cordero guisado con cebolla, ajo y comino; arriba y abajo, dátiles y cebada repiten un ritmo regular, casi como una escritura. Ahora levanta la vista hacia los muros. Ese friso de lapislázuli y concha copia el Estandarte de Ur: el banquete del rey contado en franjas, con el soberano arriba y los sirvientes abajo. La obra ordena sus alimentos igual, por registros. Y fíjate en el pedestal escalonado que la sostiene: recuerda al zigurat, el templo en forma de escalera. En esta sala el montaje aprende a ordenar: el alimento se organiza en niveles que expresan jerarquía.",
     "audio": "salas/02/audioguia.mp3",
     "imagenes": [
       {
@@ -144,16 +144,16 @@ export const salasResto: Sala[] = [
         "escena": "sala",
         "pos": [
           0.0,
-          -0.14,
-          -1.94
+          -0.02,
+          -0.46
         ],
         "mira": [
           690,
           480,
           0.537
         ],
-        "fov": 38,
-        "libertad": 0.6
+        "fov": 26,
+        "libertad": 0.35
       },
       {
         "id": "platillo",
@@ -193,18 +193,36 @@ export const salasResto: Sala[] = [
         "nombre": "Friso",
         "escena": "sala",
         "pos": [
-          -0.55,
-          0.05,
-          -1.28
+          0.07,
+          0,
+          -0.21
         ],
         "mira": [
-          380,
+          963.1999999999999,
           330,
-          0.525
+          0.435
         ],
-        "fov": 40,
-        "libertad": 0.7,
-        "nota": "El friso cuenta el banquete en registros: el rey arriba, los sirvientes abajo. La obra copia ese orden en franjas."
+        "fov": 26,
+        "libertad": 0.25,
+        "nota": "El Estandarte de Ur cuenta el banquete en registros: el rey arriba, los sirvientes abajo. La obra ordena sus alimentos igual."
+      },
+      {
+        "id": "detalle2",
+        "nombre": "Zigurat",
+        "escena": "sala",
+        "pos": [
+          0.0,
+          0,
+          -0.22
+        ],
+        "mira": [
+          690,
+          545.28,
+          0.4
+        ],
+        "fov": 26,
+        "libertad": 0.25,
+        "nota": "El templo escalonado de Mesopotamia: la obra se apoya en niveles, como la jerarquía del banquete."
       },
       {
         "id": "arco",
@@ -252,13 +270,25 @@ export const salasResto: Sala[] = [
         "id": "detalle",
         "escena": "sala",
         "en": [
-          200,
+          1120,
           330,
-          0.525
+          0.435
         ],
         "etiqueta": "Friso del Estandarte de Ur",
         "accion": "vista",
         "vista": "detalle"
+      },
+      {
+        "id": "detalle2",
+        "escena": "sala",
+        "en": [
+          690,
+          600,
+          0.4
+        ],
+        "etiqueta": "Pedestal en forma de zigurat",
+        "accion": "vista",
+        "vista": "detalle2"
       },
       {
         "id": "arco",
@@ -272,6 +302,18 @@ export const salasResto: Sala[] = [
         "accion": "sala",
         "sala": 3
       }
+    ],
+    "vitrinas": [
+      [
+        290,
+        600,
+        0.42
+      ],
+      [
+        1090,
+        600,
+        0.4
+      ]
     ],
     "paneles": {
       "vista": "obra",
@@ -324,7 +366,8 @@ export const salasResto: Sala[] = [
           0.835
         ],
         "texto": "Reducción del guiso",
-        "lado": "izq"
+        "lado": "izq",
+        "palabra": "guiso"
       }
     ],
     "claves": [
@@ -355,6 +398,10 @@ export const salasResto: Sala[] = [
         "vista": "sala"
       },
       {
+        "frase": "La obra se llama",
+        "vista": "platillo"
+      },
+      {
         "frase": "Mira la placa",
         "vista": "obra"
       },
@@ -363,12 +410,12 @@ export const salasResto: Sala[] = [
         "vista": "platillo"
       },
       {
-        "frase": "Cada franja es un registro",
+        "frase": "Ahora levanta la vista",
         "vista": "detalle"
       },
       {
-        "frase": "En el centro, el cordero",
-        "vista": "platillo"
+        "frase": "Y fíjate en el pedestal",
+        "vista": "detalle2"
       },
       {
         "frase": "En esta sala el montaje",
@@ -395,7 +442,7 @@ export const salasResto: Sala[] = [
       "Miel de dátil",
       "Polvo de oro comestible"
     ],
-    "guion": "Estás frente a un altar. En Egipto, la comida no era sólo para los vivos: alimentaba la eternidad. Esta obra se llama Ofrenda para la eternidad, y reinterpreta las mesas de ofrendas que se pintaban en las tumbas para alimentar al difunto en el más allá. Lleva pan de espelta, pato confitado, higos, uvas, gel de flor de loto, miel de dátil y polvo de oro. Mira la obra de frente, como se miraban aquellas ofrendas. Empieza por la base ancha de pan y sube despacio. Cada capa repite la anterior, a izquierda y derecha, en simetría perfecta. Así se apilaban los alimentos en las mesas de piedra de Tebas. Ahora detente en el remate dorado. El oro era la piel de los dioses, y aquí corona la construcción. Fíjate en el soporte azul: es el color del Nilo. En esta sala el montaje se levanta por primera vez. El alimento ya no sólo se coloca: se construye hacia arriba, con un orden que es sagrado.",
+    "guion": "Estás frente a un altar. En Egipto, la comida no era sólo para los vivos: alimentaba la eternidad. Esta obra se llama Ofrenda para la eternidad, y reinterpreta las mesas de ofrendas que se dejaban en las tumbas para alimentar al difunto en el más allá. Lleva pan de espelta, pato confitado, higos, uvas, gel de flor de loto, miel de dátil y polvo de oro. Mira la obra de frente, como se miraban aquellas ofrendas. Empieza por la base ancha de pan y sube despacio: cada capa repite la anterior, en simetría perfecta, hasta el remate dorado. El oro era la piel de los dioses. Ahora mira los muros. Esos relieves de jeroglíficos son listas de ofrendas: pan, aves, frutas y cerveza, escritas en piedra para que nunca faltaran. Detrás del altar se abre la puerta falsa, el paso por donde, según los egipcios, el espíritu del difunto salía a recibir su alimento. En esta sala el montaje se levanta por primera vez: el alimento se construye hacia arriba, con un orden que es sagrado.",
     "audio": "salas/03/audioguia.mp3",
     "imagenes": [
       {
@@ -518,17 +565,17 @@ export const salasResto: Sala[] = [
         "nombre": "La obra",
         "escena": "sala",
         "pos": [
-          0.01,
-          0.95,
-          -2.83
+          0.0,
+          0.05,
+          -0.67
         ],
         "mira": [
           690,
           355,
           0.352
         ],
-        "fov": 27,
-        "libertad": 0.6
+        "fov": 26,
+        "libertad": 0.35
       },
       {
         "id": "platillo",
@@ -568,18 +615,36 @@ export const salasResto: Sala[] = [
         "nombre": "Relieves",
         "escena": "sala",
         "pos": [
-          0.32,
-          0.05,
-          -0.75
+          0.03,
+          0,
+          -0.1
         ],
         "mira": [
-          996,
-          330,
-          0.929
+          963.1999999999999,
+          300,
+          0.992
         ],
-        "fov": 40,
-        "libertad": 0.7,
-        "nota": "Las tumbas de Tebas muestran los alimentos apilados en mesas de ofrenda, en simetría perfecta. De ahí sale la torre de la obra."
+        "fov": 26,
+        "libertad": 0.25,
+        "nota": "Listas de pan, aves, frutas y cerveza talladas en piedra para que al difunto nunca le faltara alimento."
+      },
+      {
+        "id": "detalle2",
+        "nombre": "Puerta falsa",
+        "escena": "sala",
+        "pos": [
+          0.05,
+          0,
+          -0.14
+        ],
+        "mira": [
+          963.1999999999999,
+          230,
+          0.663
+        ],
+        "fov": 26,
+        "libertad": 0.25,
+        "nota": "Por esta puerta, según los egipcios, el espíritu del difunto salía a recibir sus ofrendas."
       },
       {
         "id": "arco",
@@ -627,13 +692,25 @@ export const salasResto: Sala[] = [
         "id": "detalle",
         "escena": "sala",
         "en": [
-          1150,
-          330,
-          0.929
+          1180,
+          300,
+          0.992
         ],
         "etiqueta": "Relieves de ofrendas",
         "accion": "vista",
         "vista": "detalle"
+      },
+      {
+        "id": "detalle2",
+        "escena": "sala",
+        "en": [
+          1030,
+          230,
+          0.663
+        ],
+        "etiqueta": "Puerta falsa",
+        "accion": "vista",
+        "vista": "detalle2"
       },
       {
         "id": "arco",
@@ -647,6 +724,18 @@ export const salasResto: Sala[] = [
         "accion": "sala",
         "sala": 4
       }
+    ],
+    "vitrinas": [
+      [
+        290,
+        600,
+        0.776
+      ],
+      [
+        1090,
+        600,
+        0.788
+      ]
     ],
     "paneles": {
       "vista": "obra",
@@ -669,7 +758,8 @@ export const salasResto: Sala[] = [
           0.769
         ],
         "texto": "Higos frescos",
-        "lado": "der"
+        "lado": "der",
+        "palabra": "higos"
       },
       {
         "en": [
@@ -679,7 +769,7 @@ export const salasResto: Sala[] = [
         ],
         "texto": "Pan de espelta",
         "lado": "izq",
-        "palabra": "base ancha de pan"
+        "palabra": "pan de espelta|base ancha de pan"
       },
       {
         "en": [
@@ -688,7 +778,8 @@ export const salasResto: Sala[] = [
           0.847
         ],
         "texto": "Pato confitado",
-        "lado": "izq"
+        "lado": "izq",
+        "palabra": "pato confitado"
       },
       {
         "en": [
@@ -697,7 +788,8 @@ export const salasResto: Sala[] = [
           0.855
         ],
         "texto": "Miel de dátil",
-        "lado": "izq"
+        "lado": "izq",
+        "palabra": "miel de dátil"
       },
       {
         "en": [
@@ -706,7 +798,8 @@ export const salasResto: Sala[] = [
           0.824
         ],
         "texto": "Gel de flor de loto",
-        "lado": "der"
+        "lado": "der",
+        "palabra": "flor de loto"
       },
       {
         "en": [
@@ -716,7 +809,7 @@ export const salasResto: Sala[] = [
         ],
         "texto": "Polvo de oro comestible",
         "lado": "der",
-        "palabra": "remate dorado"
+        "palabra": "polvo de oro|remate dorado"
       }
     ],
     "claves": [
@@ -747,6 +840,10 @@ export const salasResto: Sala[] = [
         "vista": "sala"
       },
       {
+        "frase": "Esta obra se llama",
+        "vista": "platillo"
+      },
+      {
         "frase": "Mira la obra de frente",
         "vista": "obra"
       },
@@ -755,12 +852,12 @@ export const salasResto: Sala[] = [
         "vista": "platillo"
       },
       {
-        "frase": "Así se apilaban",
+        "frase": "Ahora mira los muros",
         "vista": "detalle"
       },
       {
-        "frase": "Ahora detente",
-        "vista": "platillo"
+        "frase": "Detrás del altar",
+        "vista": "detalle2"
       },
       {
         "frase": "En esta sala el montaje",
@@ -785,7 +882,7 @@ export const salasResto: Sala[] = [
       "Láminas de pepino en forma de hoja de jade",
       "Té matcha"
     ],
-    "guion": "Respira. Imagina el aroma del vapor que flota en este pabellón. Lo que tienes delante se llama Cinco sabores bajo la niebla, una reinterpretación de los bocados al vapor de la China antigua y de su idea de armonía: los cinco sabores en equilibrio. Son dumplings translúcidos de camarón, un caldo claro de jengibre, perlas de sabor, láminas de pepino y un toque de té matcha. Ahora mira el plato de laca negra. Los dumplings se reúnen al centro, y el borde oscuro los enmarca como un vacío que también compone. Sigue el anillo de perlas: cada color es un sabor distinto, dulce, ácido, amargo, picante y salado. Entre ellas, las hojas verdes evocan el jade. Observa el tamaño de cada pieza, exacto para un bocado. Confucio no comía lo que no estaba bien cortado. En esta sala el montaje aprende el equilibrio de los opuestos y el valor del espacio vacío, una idea que la alta cocina retomaría siglos después.",
+    "guion": "Respira. Imagina el aroma del vapor que flota en este pabellón. Lo que tienes delante se llama Cinco sabores bajo la niebla, una reinterpretación de los bocados al vapor de la China antigua y de su idea de armonía: los cinco sabores en equilibrio. Son dumplings translúcidos de camarón, un caldo claro de jengibre, un anillo de perlas de sabor y hojas verdes de pepino. Mira cómo los dumplings se reúnen al centro del plato de laca negra, y cómo el borde oscuro los enmarca como un vacío que también compone. Sigue el anillo de perlas: cada color es un sabor, dulce, ácido, amargo, picante y salado. Entre ellas, las hojas verdes evocan el jade. Gira hacia los biombos. En la pintura de paisaje china, buena parte del papel se deja en blanco: la niebla y el vacío son parte del cuadro, igual que el borde negro del plato. Al fondo, la puerta de luna enmarca el paso con un círculo perfecto, símbolo de plenitud. En esta sala el montaje aprende el equilibrio de los opuestos y el valor del espacio vacío.",
     "audio": "salas/04/audioguia.mp3",
     "imagenes": [
       {
@@ -914,16 +1011,16 @@ export const salasResto: Sala[] = [
         "escena": "sala",
         "pos": [
           0.0,
-          0.39,
-          -0.95
+          0.04,
+          -0.29
         ],
         "mira": [
           690,
           400,
           0.869
         ],
-        "fov": 46,
-        "libertad": 0.6
+        "fov": 35,
+        "libertad": 0.35
       },
       {
         "id": "platillo",
@@ -963,18 +1060,36 @@ export const salasResto: Sala[] = [
         "nombre": "Biombos",
         "escena": "sala",
         "pos": [
-          -0.52,
-          0.05,
-          -1.22
+          -0.08,
+          0,
+          -0.25
         ],
         "mira": [
-          380,
-          480,
-          0.557
+          412.8,
+          430,
+          0.353
         ],
-        "fov": 40,
-        "libertad": 0.7,
+        "fov": 26,
+        "libertad": 0.25,
         "nota": "La pintura de paisaje deja grandes zonas sin pintar: el vacío también compone, igual que el borde negro del plato."
+      },
+      {
+        "id": "detalle2",
+        "nombre": "Puerta de luna",
+        "escena": "sala",
+        "pos": [
+          0.0,
+          0,
+          -0.61
+        ],
+        "mira": [
+          690,
+          330,
+          0.114
+        ],
+        "fov": 26,
+        "libertad": 0.25,
+        "nota": "El círculo perfecto del paso simboliza plenitud y armonía."
       },
       {
         "id": "arco",
@@ -1022,13 +1137,25 @@ export const salasResto: Sala[] = [
         "id": "detalle",
         "escena": "sala",
         "en": [
-          100,
-          480,
-          0.557
+          300,
+          430,
+          0.353
         ],
         "etiqueta": "Biombos de tinta",
         "accion": "vista",
         "vista": "detalle"
+      },
+      {
+        "id": "detalle2",
+        "escena": "sala",
+        "en": [
+          690,
+          330,
+          0.114
+        ],
+        "etiqueta": "Puerta de luna",
+        "accion": "vista",
+        "vista": "detalle2"
       },
       {
         "id": "arco",
@@ -1042,6 +1169,18 @@ export const salasResto: Sala[] = [
         "accion": "sala",
         "sala": 5
       }
+    ],
+    "vitrinas": [
+      [
+        290,
+        600,
+        0.671
+      ],
+      [
+        1090,
+        600,
+        0.671
+      ]
     ],
     "paneles": {
       "vista": "obra",
@@ -1075,7 +1214,7 @@ export const salasResto: Sala[] = [
         ],
         "texto": "Perlas de cinco sabores",
         "lado": "izq",
-        "palabra": "anillo de perlas"
+        "palabra": "perlas"
       },
       {
         "en": [
@@ -1094,7 +1233,8 @@ export const salasResto: Sala[] = [
           0.851
         ],
         "texto": "Caldo clarificado de jengibre",
-        "lado": "der"
+        "lado": "der",
+        "palabra": "caldo claro"
       }
     ],
     "claves": [
@@ -1125,12 +1265,20 @@ export const salasResto: Sala[] = [
         "vista": "sala"
       },
       {
-        "frase": "Ahora mira el plato",
+        "frase": "Lo que tienes delante",
         "vista": "platillo"
       },
       {
-        "frase": "En esta sala el montaje",
+        "frase": "Gira hacia los biombos",
         "vista": "detalle"
+      },
+      {
+        "frase": "Al fondo, la puerta de luna",
+        "vista": "detalle2"
+      },
+      {
+        "frase": "En esta sala el montaje",
+        "vista": "sala"
       }
     ]
   },
@@ -1151,7 +1299,7 @@ export const salasResto: Sala[] = [
       "Cordero en reducción de vino tinto",
       "Hierbas amargas"
     ],
-    "guion": "En esta sala, la belleza no está en el adorno. Está en el significado. La obra se llama Mesa de la memoria, y reinterpreta el plato de la cena de Pascua judía, donde cada alimento recuerda la salida de Egipto. Tiene matzá, cordero en reducción de vino, jaroset de manzana y dátil, rábano picante y hierbas amargas. Mira la gran losa de piedra caliza: casi toda vacía. Se elegía la piedra porque no transmitía impureza ritual. En el centro está la matzá, pan sin levadura, plano y sencillo, porque recuerda una huida que no dio tiempo a que la masa creciera. Sobre ella, la reducción de cordero dibuja una espiral. Síguela hasta el centro. Ahí está el jaroset, que recuerda el barro de los ladrillos, y a su lado el verde del rábano picante, que evoca las hierbas amargas de la esclavitud. Nada sobra. Aquí el montaje se vuelve narración: cada alimento cuenta una parte de la historia.",
+    "guion": "En esta sala, la belleza no está en el adorno. Está en el significado. La obra se llama Mesa de la memoria, y reinterpreta el plato de la cena de Pascua judía, donde cada alimento recuerda la salida de Egipto. Tiene matzá, cordero en reducción de vino, jaroset de manzana y dátil, rábano picante y hierbas amargas. Mira la gran losa de piedra caliza: casi toda vacía. Se elegía la piedra porque no transmitía impureza ritual. En el centro está la matzá, pan sin levadura, porque la huida no dio tiempo a que la masa creciera. Sobre ella, la reducción de cordero dibuja una espiral. Ahí está el jaroset, que recuerda el barro de los ladrillos, y a su lado el rábano, que evoca las hierbas amargas de la esclavitud. Observa los nichos de los muros: están vacíos a propósito. En esta tradición no se pintaban imágenes; la memoria se guardaba en la palabra y en la mesa. Y mira la luz: cae desde arriba sobre la losa, como en una casa de piedra con una sola ventana. Nada sobra. Aquí el montaje se vuelve narración.",
     "audio": "salas/05/audioguia.mp3",
     "imagenes": [
       {
@@ -1261,16 +1409,16 @@ export const salasResto: Sala[] = [
         "escena": "sala",
         "pos": [
           0.0,
-          0.04,
-          -1.94
+          -0.0,
+          -0.46
         ],
         "mira": [
           690,
           455,
           0.537
         ],
-        "fov": 38,
-        "libertad": 0.6
+        "fov": 26,
+        "libertad": 0.35
       },
       {
         "id": "platillo",
@@ -1307,21 +1455,39 @@ export const salasResto: Sala[] = [
       },
       {
         "id": "detalle",
-        "nombre": "Muros",
+        "nombre": "Nichos",
         "escena": "sala",
         "pos": [
-          -0.65,
-          0.05,
-          -1.52
+          -0.09,
+          0,
+          -0.26
         ],
         "mira": [
-          380,
-          310,
-          0.435
+          412.8,
+          330,
+          0.341
         ],
-        "fov": 40,
-        "libertad": 0.7,
-        "nota": "Una sala desnuda a propósito: piedra clara y sin adorno, porque aquí la belleza está en el significado."
+        "fov": 26,
+        "libertad": 0.25,
+        "nota": "Muros sin imágenes: la memoria se guarda en la palabra y en la mesa."
+      },
+      {
+        "id": "detalle2",
+        "nombre": "Luz",
+        "escena": "sala",
+        "pos": [
+          0.0,
+          0,
+          -0.28
+        ],
+        "mira": [
+          690,
+          222.71999999999997,
+          0.306
+        ],
+        "fov": 26,
+        "libertad": 0.25,
+        "nota": "Una sola fuente de luz cae sobre la losa, como en una casa de piedra con una ventana."
       },
       {
         "id": "arco",
@@ -1369,13 +1535,25 @@ export const salasResto: Sala[] = [
         "id": "detalle",
         "escena": "sala",
         "en": [
-          145,
-          310,
-          0.435
+          250,
+          330,
+          0.341
         ],
-        "etiqueta": "Muros de piedra caliza",
+        "etiqueta": "Nichos vacíos",
         "accion": "vista",
         "vista": "detalle"
+      },
+      {
+        "id": "detalle2",
+        "escena": "sala",
+        "en": [
+          690,
+          120,
+          0.306
+        ],
+        "etiqueta": "Luz cenital",
+        "accion": "vista",
+        "vista": "detalle2"
       },
       {
         "id": "arco",
@@ -1389,6 +1567,18 @@ export const salasResto: Sala[] = [
         "accion": "sala",
         "sala": 6
       }
+    ],
+    "vitrinas": [
+      [
+        290,
+        600,
+        0.412
+      ],
+      [
+        1090,
+        600,
+        0.412
+      ]
     ],
     "paneles": {
       "vista": "obra",
@@ -1442,7 +1632,7 @@ export const salasResto: Sala[] = [
         ],
         "texto": "Cordero en reducción de vino tinto",
         "lado": "der",
-        "palabra": "reducción de cordero"
+        "palabra": "cordero"
       },
       {
         "en": [
@@ -1483,16 +1673,24 @@ export const salasResto: Sala[] = [
         "vista": "sala"
       },
       {
+        "frase": "La obra se llama",
+        "vista": "platillo"
+      },
+      {
         "frase": "Mira la gran losa",
         "vista": "obra"
       },
       {
-        "frase": "Se elegía la piedra",
+        "frase": "En el centro está",
+        "vista": "platillo"
+      },
+      {
+        "frase": "Observa los nichos",
         "vista": "detalle"
       },
       {
-        "frase": "En el centro está",
-        "vista": "platillo"
+        "frase": "Y mira la luz",
+        "vista": "detalle2"
       },
       {
         "frase": "Nada sobra",
@@ -1518,7 +1716,7 @@ export const salasResto: Sala[] = [
       "Cordero especiado",
       "Pétalos de rosa cristalizados"
     ],
-    "guion": "Bienvenido al paraíso. La palabra viene del persa y significa jardín cercado. Esta obra se llama Jardín del rey de reyes, y reinterpreta los banquetes de la corte persa, donde el arroz con azafrán, la granada y el agua de rosas eran signos de riqueza. Lleva arroz al azafrán, perlas de granada, pistacho, espuma de agua de rosas, cordero especiado y pétalos cristalizados. Mira la bandeja de plata: refleja la luz y multiplica cada color. En el centro se levanta una cúpula de arroz dorado, como el poder del rey, coronada con pétalos de rosa. Ahora gira la mirada alrededor. Un anillo de colores la rodea: rojo de granada, verde de pistacho, blanco de agua de rosas y el marrón del cordero especiado. Es un jardín en miniatura, como los jardines persas con su fuente. Aquí el color ya no es casual: se elige para deslumbrar. En esta sala el montaje descubre el lujo como lenguaje.",
+    "guion": "Bienvenido al paraíso. La palabra viene del persa y significa jardín cercado. Esta obra se llama Jardín del rey de reyes, y reinterpreta los banquetes de la corte persa, donde el arroz con azafrán, la granada y el agua de rosas eran signos de riqueza. Lleva una cúpula de arroz al azafrán, granada, pistacho, espuma de agua de rosas, cordero especiado y pétalos cristalizados. Mira la bandeja de plata: refleja la luz y multiplica cada color. En el centro se levanta la cúpula de arroz, dorada como el poder del rey, coronada con pétalos de rosa. A su alrededor, un anillo de colores se repite: rojo de granada, verde de pistacho, blanco de agua de rosas y el marrón del cordero especiado. Ahora baja la mirada. La obra flota sobre un jardín dividido en cuatro por canales de agua, con una fuente en el centro: el modelo del paraíso persa. Y levanta la vista: los azulejos repiten un motivo alrededor de un centro, el mismo ritmo que sigue el anillo de la obra. En esta sala el montaje descubre el lujo como lenguaje: el color se elige para deslumbrar.",
     "audio": "salas/06/audioguia.mp3",
     "imagenes": [
       {
@@ -1641,17 +1839,17 @@ export const salasResto: Sala[] = [
         "nombre": "La obra",
         "escena": "sala",
         "pos": [
+          0.0,
           0.01,
-          0.03,
-          -1.03
+          -0.3
         ],
         "mira": [
           700,
           480,
           0.851
         ],
-        "fov": 46,
-        "libertad": 0.6
+        "fov": 34,
+        "libertad": 0.35
       },
       {
         "id": "platillo",
@@ -1688,21 +1886,39 @@ export const salasResto: Sala[] = [
       },
       {
         "id": "detalle",
+        "nombre": "Jardín",
+        "escena": "sala",
+        "pos": [
+          -0.01,
+          0,
+          -0.11
+        ],
+        "mira": [
+          650,
+          545.28,
+          0.839
+        ],
+        "fov": 26,
+        "libertad": 0.25,
+        "nota": "El jardín persa se divide en cuatro por canales de agua, con una fuente al centro: el modelo del paraíso."
+      },
+      {
+        "id": "detalle2",
         "nombre": "Azulejos",
         "escena": "sala",
         "pos": [
-          -0.64,
-          0.05,
-          -1.51
+          0.0,
+          0,
+          -0.16
         ],
         "mira": [
-          380,
-          250,
-          0.439
+          690,
+          222.71999999999997,
+          0.596
         ],
-        "fov": 40,
-        "libertad": 0.7,
-        "nota": "Los muros repiten un motivo alrededor de un centro, el mismo ritmo de mosaico que sigue el anillo de color de la obra."
+        "fov": 26,
+        "libertad": 0.25,
+        "nota": "El motivo se repite alrededor de un centro, el mismo ritmo que sigue el anillo de color de la obra."
       },
       {
         "id": "arco",
@@ -1750,13 +1966,25 @@ export const salasResto: Sala[] = [
         "id": "detalle",
         "escena": "sala",
         "en": [
-          150,
-          250,
-          0.439
+          650,
+          690,
+          0.839
         ],
-        "etiqueta": "Azulejos de arabescos",
+        "etiqueta": "Jardín y fuente",
         "accion": "vista",
         "vista": "detalle"
+      },
+      {
+        "id": "detalle2",
+        "escena": "sala",
+        "en": [
+          690,
+          110,
+          0.596
+        ],
+        "etiqueta": "Azulejos y mocárabes",
+        "accion": "vista",
+        "vista": "detalle2"
       },
       {
         "id": "arco",
@@ -1770,6 +1998,18 @@ export const salasResto: Sala[] = [
         "accion": "sala",
         "sala": 7
       }
+    ],
+    "vitrinas": [
+      [
+        290,
+        600,
+        0.596
+      ],
+      [
+        1090,
+        600,
+        0.596
+      ]
     ],
     "paneles": {
       "vista": "obra",
@@ -1874,6 +2114,10 @@ export const salasResto: Sala[] = [
         "vista": "sala"
       },
       {
+        "frase": "Esta obra se llama",
+        "vista": "platillo"
+      },
+      {
         "frase": "Mira la bandeja",
         "vista": "obra"
       },
@@ -1882,8 +2126,12 @@ export const salasResto: Sala[] = [
         "vista": "platillo"
       },
       {
-        "frase": "Aquí el color",
+        "frase": "Ahora baja la mirada",
         "vista": "detalle"
+      },
+      {
+        "frase": "Y levanta la vista",
+        "vista": "detalle2"
       },
       {
         "frase": "En esta sala el montaje",
@@ -1908,7 +2156,7 @@ export const salasResto: Sala[] = [
       "Espuma de queso feta",
       "Aceitunas deshidratadas e higos frescos"
     ],
-    "guion": "Aquí la mesa se vuelve conversación. En Grecia, el ideal era la medida: nada en exceso. La obra se llama Simposio del mar, y reinterpreta el pescado que se servía en los banquetes griegos, en platos pintados especialmente para él. Es pescado curado en aceite de oliva, con gel de vino tinto, miel de tomillo, espuma de queso feta, aceitunas e higos. Mira el plato de cerámica terracota y negra. En el centro hay una pequeña concavidad, como la de los platos de pescado griegos, que guardaba la salsa. Hoy guarda el gel de vino, el punto donde todo converge. Ahora sigue la espiral del pescado curado, pieza por pieza, cada una un poco más pequeña, hasta llegar al centro. Es una lectura moderna de la proporción clásica. Fíjate en la frescura: aceite, aceituna, higo, queso. Nada pesado. En esta sala el montaje se vuelve íntimo y proporcionado, pensado para un comensal reclinado que mira de cerca su propio plato.",
+    "guion": "Aquí la mesa se vuelve conversación. En Grecia, el ideal era la medida: nada en exceso. La obra se llama Simposio del mar, y reinterpreta el pescado de los banquetes griegos, servido en platos pintados especialmente para él. Es pescado curado en aceite de oliva, con gel de vino tinto, miel de tomillo, espuma de queso feta, aceitunas e higos. Mira el plato de cerámica terracota y negra. En el centro, una pequeña concavidad guarda el gel de vino, el punto donde todo converge. Sigue la espiral del pescado, pieza por pieza, cada una un poco más pequeña, hasta llegar al centro. Ahora mira a los lados. Esos lechos son klinai: en el simposio los griegos comían recostados, apoyados en un codo, con una mesa baja al alcance de la mano. Por eso el plato se piensa para verse de cerca, desde un solo comensal. Y observa las columnas: su proporción, calculada con medidas exactas, es la misma idea de orden que guía la espiral. En esta sala el montaje se vuelve íntimo y proporcionado.",
     "audio": "salas/07/audioguia.mp3",
     "imagenes": [
       {
@@ -2032,16 +2280,16 @@ export const salasResto: Sala[] = [
         "escena": "sala",
         "pos": [
           0.0,
-          -0.1,
-          -1.36
+          -0.0,
+          -0.32
         ],
         "mira": [
           690,
           495,
           0.778
         ],
-        "fov": 46,
-        "libertad": 0.6
+        "fov": 32,
+        "libertad": 0.35
       },
       {
         "id": "platillo",
@@ -2081,18 +2329,36 @@ export const salasResto: Sala[] = [
         "nombre": "Klinai",
         "escena": "sala",
         "pos": [
-          -0.72,
-          0.05,
-          -1.7
+          -0.08,
+          0,
+          -0.24
         ],
         "mira": [
-          380,
-          560,
-          0.384
+          412.8,
+          545.28,
+          0.376
         ],
-        "fov": 40,
-        "libertad": 0.7,
-        "nota": "Los griegos comían recostados en estos lechos. El plato se pensó para verse de cerca, desde un solo comensal."
+        "fov": 26,
+        "libertad": 0.25,
+        "nota": "Los griegos comían recostados en estos lechos, con una mesa baja al alcance de la mano."
+      },
+      {
+        "id": "detalle2",
+        "nombre": "Columnas",
+        "escena": "sala",
+        "pos": [
+          0.05,
+          0,
+          -0.14
+        ],
+        "mira": [
+          963.1999999999999,
+          260,
+          0.647
+        ],
+        "fov": 26,
+        "libertad": 0.25,
+        "nota": "Proporciones calculadas con medidas exactas: la misma idea de orden que guía la espiral del plato."
       },
       {
         "id": "arco",
@@ -2140,13 +2406,25 @@ export const salasResto: Sala[] = [
         "id": "detalle",
         "escena": "sala",
         "en": [
-          290,
+          300,
           560,
-          0.384
+          0.376
         ],
         "etiqueta": "Klinai, lechos del simposio",
         "accion": "vista",
         "vista": "detalle"
+      },
+      {
+        "id": "detalle2",
+        "escena": "sala",
+        "en": [
+          1300,
+          260,
+          0.647
+        ],
+        "etiqueta": "Columnas jónicas",
+        "accion": "vista",
+        "vista": "detalle2"
       },
       {
         "id": "arco",
@@ -2160,6 +2438,18 @@ export const salasResto: Sala[] = [
         "accion": "sala",
         "sala": 8
       }
+    ],
+    "vitrinas": [
+      [
+        290,
+        600,
+        0.455
+      ],
+      [
+        1090,
+        600,
+        0.455
+      ]
     ],
     "paneles": {
       "vista": "obra",
@@ -2183,7 +2473,7 @@ export const salasResto: Sala[] = [
         ],
         "texto": "Pescado curado en aceite de oliva",
         "lado": "der",
-        "palabra": "espiral del pescado"
+        "palabra": "pescado"
       },
       {
         "en": [
@@ -2222,7 +2512,8 @@ export const salasResto: Sala[] = [
           0.808
         ],
         "texto": "Miel de tomillo",
-        "lado": "der"
+        "lado": "der",
+        "palabra": "miel de tomillo"
       }
     ],
     "claves": [
@@ -2253,16 +2544,28 @@ export const salasResto: Sala[] = [
         "vista": "sala"
       },
       {
+        "frase": "La obra se llama",
+        "vista": "platillo"
+      },
+      {
         "frase": "Mira el plato",
         "vista": "obra"
       },
       {
-        "frase": "En el centro hay",
+        "frase": "Sigue la espiral",
         "vista": "platillo"
       },
       {
-        "frase": "En esta sala el montaje",
+        "frase": "Ahora mira a los lados",
         "vista": "detalle"
+      },
+      {
+        "frase": "Y observa las columnas",
+        "vista": "detalle2"
+      },
+      {
+        "frase": "En esta sala el montaje",
+        "vista": "sala"
       }
     ]
   },
@@ -2283,7 +2586,7 @@ export const salasResto: Sala[] = [
       "Salsa de miel y pimienta",
       "Uvas glaseadas"
     ],
-    "guion": "Prepárate para la sorpresa. En Roma, la cena era teatro. Esta obra se llama Cena de Trimalción, y reinterpreta el banquete más famoso de la literatura romana, donde nada era lo que parecía. Tiene un huevo de espuma de queso con yema de garum, ave rellena en capas, frutas que en realidad son paté, salsa de miel y pimienta y uvas glaseadas. Mira el centro de la bandeja de plata: parece un huevo gigante, con la yema escurriendo por un costado. No lo es. La yema lleva garum, la salsa fermentada de pescado que daba sabor a todo el imperio. Ahora recorre el anillo que lo rodea: rodajas de ave rellena, frutas y hongos en abundancia. Acércate y duda de todo, porque lo que parece fruta es paté. El engaño era parte del placer. Fíjate en la plata labrada y en los comensales reclinados al fondo. En esta sala el montaje aprende a impactar: el comensal se vuelve espectador.",
+    "guion": "Prepárate para la sorpresa. En Roma, la cena era teatro. Esta obra se llama Cena de Trimalción, y reinterpreta el banquete más famoso de la literatura romana, donde nada era lo que parecía. Tiene un huevo de espuma de queso con yema de garum, ave rellena en capas, frutas que en realidad son paté, salsa de miel y pimienta y uvas glaseadas. Mira el centro de la bandeja de plata: parece un huevo gigante, con la yema escurriendo por un costado. No lo es. La yema lleva garum, la salsa de pescado fermentado que daba sabor a todo el imperio. Alrededor hay rodajas de ave rellena y frutas en abundancia; acércate y duda, porque lo que parece fruta es paté. Ahora mira los muros. Son frescos como los de Pompeya: rojo intenso y escenas pintadas que convertían el comedor en un escenario. Y frente a la obra están los lechos del triclinio, donde los invitados comían recostados mientras los platos desfilaban ante ellos como actores. En esta sala el montaje aprende a impactar: el comensal se vuelve espectador.",
     "audio": "salas/08/audioguia.mp3",
     "imagenes": [
       {
@@ -2407,16 +2710,16 @@ export const salasResto: Sala[] = [
         "escena": "sala",
         "pos": [
           0.0,
-          0.35,
-          -1.46
+          0.03,
+          -0.34
         ],
         "mira": [
           688,
           405,
           0.732
         ],
-        "fov": 46,
-        "libertad": 0.6
+        "fov": 31,
+        "libertad": 0.35
       },
       {
         "id": "platillo",
@@ -2456,18 +2759,36 @@ export const salasResto: Sala[] = [
         "nombre": "Frescos",
         "escena": "sala",
         "pos": [
-          -0.59,
-          0.05,
-          -1.4
+          -0.07,
+          0,
+          -0.2
         ],
         "mira": [
-          380,
-          230,
-          0.478
+          412.8,
+          250,
+          0.443
         ],
-        "fov": 40,
-        "libertad": 0.7,
-        "nota": "El rojo pompeyano y las escenas de banquete de los muros reaparecen en la paleta y en la teatralidad de la obra."
+        "fov": 26,
+        "libertad": 0.25,
+        "nota": "Rojo pompeyano y escenas pintadas: el comedor romano era un escenario."
+      },
+      {
+        "id": "detalle2",
+        "nombre": "Triclinio",
+        "escena": "sala",
+        "pos": [
+          -0.06,
+          0,
+          -0.18
+        ],
+        "mira": [
+          412.8,
+          520,
+          0.502
+        ],
+        "fov": 26,
+        "libertad": 0.25,
+        "nota": "Los invitados comían recostados mientras los platos desfilaban ante ellos como actores."
       },
       {
         "id": "arco",
@@ -2515,13 +2836,25 @@ export const salasResto: Sala[] = [
         "id": "detalle",
         "escena": "sala",
         "en": [
-          110,
-          230,
-          0.478
+          150,
+          250,
+          0.443
         ],
         "etiqueta": "Frescos pompeyanos",
         "accion": "vista",
         "vista": "detalle"
+      },
+      {
+        "id": "detalle2",
+        "escena": "sala",
+        "en": [
+          290,
+          520,
+          0.502
+        ],
+        "etiqueta": "Lechos del triclinio",
+        "accion": "vista",
+        "vista": "detalle2"
       },
       {
         "id": "arco",
@@ -2535,6 +2868,18 @@ export const salasResto: Sala[] = [
         "accion": "sala",
         "sala": 9
       }
+    ],
+    "vitrinas": [
+      [
+        290,
+        600,
+        0.675
+      ],
+      [
+        1090,
+        600,
+        0.675
+      ]
     ],
     "paneles": {
       "vista": "obra",
@@ -2558,7 +2903,7 @@ export const salasResto: Sala[] = [
         ],
         "texto": "Huevo de espuma de queso",
         "lado": "izq",
-        "palabra": "huevo gigante"
+        "palabra": "huevo"
       },
       {
         "en": [
@@ -2568,7 +2913,7 @@ export const salasResto: Sala[] = [
         ],
         "texto": "Yema de garum",
         "lado": "izq",
-        "palabra": "yema"
+        "palabra": "yema|garum"
       },
       {
         "en": [
@@ -2597,7 +2942,8 @@ export const salasResto: Sala[] = [
           0.855
         ],
         "texto": "Salsa de miel y pimienta",
-        "lado": "izq"
+        "lado": "izq",
+        "palabra": "miel y pimienta"
       }
     ],
     "claves": [
@@ -2628,12 +2974,16 @@ export const salasResto: Sala[] = [
         "vista": "sala"
       },
       {
-        "frase": "Mira el centro",
+        "frase": "Esta obra se llama",
         "vista": "platillo"
       },
       {
-        "frase": "Fíjate en la plata",
+        "frase": "Ahora mira los muros",
         "vista": "detalle"
+      },
+      {
+        "frase": "Y frente a la obra",
+        "vista": "detalle2"
       },
       {
         "frase": "En esta sala el montaje",
@@ -2659,7 +3009,7 @@ export const salasResto: Sala[] = [
       "Plumas de tuile de cacao",
       "Pan tostado como base"
     ],
-    "guion": "Entras al gran salón del señor. Aquí el banquete se construye como una fortaleza. La obra se llama Fortaleza del señor, y reinterpreta los banquetes de los castillos medievales, donde la caza y las torres de masa mostraban el poder del anfitrión. Lleva venado en costra de hierbas, puré de chirivía al azafrán, una torre de hojaldre, salsa de vino especiado y plumas de cacao. Mira la base: es pan tostado. En la Edad Media, una rebanada de pan duro servía de plato y, al terminar, se daba a los pobres. Sobre ella descansa el venado, porque la caza era privilegio de la nobleza. Ahora sube por la torre de hojaldre hasta las almenas. Observa las plumas de cacao abiertas en abanico: recuerdan a los pavos reales que se servían vestidos con su plumaje. Fíjate en los colores: amarillo, verde, rojo y oro, los de los escudos de armas. En esta sala el montaje se vuelve arquitectura del poder.",
+    "guion": "Entras al gran salón del señor. Aquí el banquete se construye como una fortaleza. La obra se llama Fortaleza del señor, y reinterpreta los banquetes de los castillos medievales, donde la caza y las torres de masa mostraban el poder del anfitrión. Lleva venado en costra de hierbas, puré de chirivía al azafrán, una torre de hojaldre, salsa de vino especiado y plumas de cacao, todo sobre pan tostado. Mira la base: en la Edad Media, una rebanada de pan duro servía de plato y, al terminar, se daba a los pobres. Sobre ella descansa el venado, porque la caza era privilegio de la nobleza. Sube por la torre de hojaldre hasta las almenas, y mira las plumas de cacao: recuerdan a los pavos reales que se servían vestidos con su plumaje. Ahora levanta la vista hacia los estandartes. Amarillo, verde, rojo y oro: son los colores de los escudos de armas, y también los de la obra. Y fíjate en la mesa larga: el lugar de cada invitado dependía de su rango, y el señor presidía desde la cabecera. En esta sala el montaje se vuelve arquitectura del poder.",
     "audio": "salas/09/audioguia.mp3",
     "imagenes": [
       {
@@ -2783,16 +3133,16 @@ export const salasResto: Sala[] = [
         "escena": "sala",
         "pos": [
           0.0,
-          0.0,
-          -1.69
+          -0.0,
+          -0.4
         ],
         "mira": [
           688,
           465,
           0.624
         ],
-        "fov": 43,
-        "libertad": 0.6
+        "fov": 29,
+        "libertad": 0.35
       },
       {
         "id": "platillo",
@@ -2832,18 +3182,36 @@ export const salasResto: Sala[] = [
         "nombre": "Estandartes",
         "escena": "sala",
         "pos": [
-          -0.48,
-          0.05,
-          -1.12
+          0.04,
+          0,
+          -0.13
         ],
         "mira": [
-          380,
-          230,
-          0.608
+          963.1999999999999,
+          222.71999999999997,
+          0.741
         ],
-        "fov": 40,
-        "libertad": 0.7,
+        "fov": 26,
+        "libertad": 0.25,
         "nota": "Amarillo, verde, rojo y oro: los colores de los escudos de armas son los mismos de la obra."
+      },
+      {
+        "id": "detalle2",
+        "nombre": "Mesa larga",
+        "escena": "sala",
+        "pos": [
+          0.0,
+          0,
+          -0.12
+        ],
+        "mira": [
+          690,
+          545.28,
+          0.808
+        ],
+        "fov": 26,
+        "libertad": 0.25,
+        "nota": "El lugar de cada invitado dependía de su rango; el señor presidía desde la cabecera."
       },
       {
         "id": "arco",
@@ -2891,13 +3259,25 @@ export const salasResto: Sala[] = [
         "id": "detalle",
         "escena": "sala",
         "en": [
-          225,
-          140,
-          0.608
+          1270,
+          200,
+          0.741
         ],
         "etiqueta": "Estandartes heráldicos",
         "accion": "vista",
         "vista": "detalle"
+      },
+      {
+        "id": "detalle2",
+        "escena": "sala",
+        "en": [
+          690,
+          690,
+          0.808
+        ],
+        "etiqueta": "La mesa del señor",
+        "accion": "vista",
+        "vista": "detalle2"
       },
       {
         "id": "arco",
@@ -2911,6 +3291,18 @@ export const salasResto: Sala[] = [
         "accion": "sala",
         "sala": 10
       }
+    ],
+    "vitrinas": [
+      [
+        290,
+        600,
+        0.608
+      ],
+      [
+        1090,
+        600,
+        0.608
+      ]
     ],
     "paneles": {
       "vista": "obra",
@@ -2963,7 +3355,8 @@ export const salasResto: Sala[] = [
           0.898
         ],
         "texto": "Puré de chirivía al azafrán",
-        "lado": "izq"
+        "lado": "izq",
+        "palabra": "chirivía"
       },
       {
         "en": [
@@ -2972,7 +3365,8 @@ export const salasResto: Sala[] = [
           0.886
         ],
         "texto": "Salsa de vino especiado",
-        "lado": "izq"
+        "lado": "izq",
+        "palabra": "vino especiado"
       },
       {
         "en": [
@@ -2982,7 +3376,7 @@ export const salasResto: Sala[] = [
         ],
         "texto": "Pan tostado como base",
         "lado": "izq",
-        "palabra": "pan tostado"
+        "palabra": "pan tostado|pan duro"
       }
     ],
     "claves": [
@@ -3013,12 +3407,16 @@ export const salasResto: Sala[] = [
         "vista": "sala"
       },
       {
-        "frase": "Mira la base",
+        "frase": "La obra se llama",
         "vista": "platillo"
       },
       {
-        "frase": "Fíjate en los colores",
+        "frase": "Ahora levanta la vista",
         "vista": "detalle"
+      },
+      {
+        "frase": "Y fíjate en la mesa larga",
+        "vista": "detalle2"
       },
       {
         "frase": "En esta sala el montaje",
@@ -3044,7 +3442,7 @@ export const salasResto: Sala[] = [
       "Polvo de chapulín",
       "Salsa de achiote"
     ],
-    "guion": "Estás frente a un cosmos. Esta obra se llama Quincunce del maíz, y reinterpreta las ofrendas de Mesoamérica, donde el maíz, el cacao y el mole eran alimento y también rito. Lleva tortilla de maíz azul, mole negro, espuma de cacao, flor de calabaza, chapulín y achiote. En Mesoamérica, el mundo tenía cuatro rumbos y un centro, y así se ordenaban los altares. Mira el centro de la obra: un disco de tortilla de maíz azul. Según el Popol Vuh, los primeros seres humanos fueron hechos de masa de maíz. Sobre ella corre un trazo de mole negro. Ahora sigue el anillo de flores de calabaza, como rumbos que irradian desde el centro. Fíjate en la espuma de cacao: era lo más valioso de la bebida. Observa el barro negro que sostiene la obra y el humo de copal al fondo. En esta sala aparece una idea única: el soporte también se come. Plato, cuchara y alimento son lo mismo.",
+    "guion": "Estás frente a un cosmos. Esta obra se llama Quincunce del maíz, y reinterpreta las ofrendas de Mesoamérica, donde el maíz, el cacao y el mole eran alimento y también rito. Lleva tortilla de maíz azul, mole negro, espuma de cacao, flores de calabaza, chapulín y achiote. Mira el centro: un disco de tortilla de maíz azul. Según el Popol Vuh, los primeros seres humanos fueron hechos de masa de maíz. Sobre ella corre un trazo de mole negro, y alrededor, el anillo de flores de calabaza irradia como los rumbos del mundo. La espuma de cacao era lo más valioso de la bebida. Ahora mira los muros tallados. En Mesoamérica el mundo tenía cuatro rumbos y un centro, y así se ordenaban los altares; la obra sigue ese mismo orden. Y bajo el altar, el petate de palma: sobre él se sentaba, se comía y se ofrendaba. Observa el barro negro que sostiene la obra y el humo de copal. En esta sala aparece una idea única: el soporte también se come.",
     "audio": "salas/10/audioguia.mp3",
     "imagenes": [
       {
@@ -3173,16 +3571,16 @@ export const salasResto: Sala[] = [
         "escena": "sala",
         "pos": [
           0.0,
-          0.56,
-          -1.58
+          0.05,
+          -0.37
         ],
         "mira": [
           690,
           370,
           0.674
         ],
-        "fov": 46,
-        "libertad": 0.6
+        "fov": 31,
+        "libertad": 0.35
       },
       {
         "id": "platillo",
@@ -3222,18 +3620,36 @@ export const salasResto: Sala[] = [
         "nombre": "Relieves",
         "escena": "sala",
         "pos": [
-          -0.66,
-          0.05,
-          -1.55
+          -0.07,
+          0,
+          -0.21
         ],
         "mira": [
-          380,
-          330,
+          412.8,
+          300,
           0.424
         ],
-        "fov": 40,
-        "libertad": 0.7,
-        "nota": "Los muros tallados recuerdan los altares orientados a cuatro rumbos y un centro, el mismo orden del quincunce."
+        "fov": 26,
+        "libertad": 0.25,
+        "nota": "Cuatro rumbos y un centro: el orden de los altares y glifos que sigue el quincunce."
+      },
+      {
+        "id": "detalle2",
+        "nombre": "Petate",
+        "escena": "sala",
+        "pos": [
+          -0.05,
+          0,
+          -0.15
+        ],
+        "mira": [
+          412.8,
+          545.28,
+          0.612
+        ],
+        "fov": 26,
+        "libertad": 0.25,
+        "nota": "Sobre el petate se sentaba, se comía y se ofrendaba."
       },
       {
         "id": "arco",
@@ -3282,12 +3698,24 @@ export const salasResto: Sala[] = [
         "escena": "sala",
         "en": [
           150,
-          330,
+          300,
           0.424
         ],
-        "etiqueta": "Relieves de piedra",
+        "etiqueta": "Muros tallados",
         "accion": "vista",
         "vista": "detalle"
+      },
+      {
+        "id": "detalle2",
+        "escena": "sala",
+        "en": [
+          330,
+          640,
+          0.612
+        ],
+        "etiqueta": "Petate de palma",
+        "accion": "vista",
+        "vista": "detalle2"
       },
       {
         "id": "arco",
@@ -3301,6 +3729,18 @@ export const salasResto: Sala[] = [
         "accion": "sala",
         "sala": 11
       }
+    ],
+    "vitrinas": [
+      [
+        290,
+        600,
+        0.522
+      ],
+      [
+        1090,
+        600,
+        0.522
+      ]
     ],
     "paneles": {
       "vista": "obra",
@@ -3363,7 +3803,8 @@ export const salasResto: Sala[] = [
           0.808
         ],
         "texto": "Polvo de chapulín",
-        "lado": "der"
+        "lado": "der",
+        "palabra": "chapulín"
       }
     ],
     "claves": [
@@ -3394,12 +3835,16 @@ export const salasResto: Sala[] = [
         "vista": "sala"
       },
       {
-        "frase": "En Mesoamérica, el mundo",
+        "frase": "Esta obra se llama",
+        "vista": "platillo"
+      },
+      {
+        "frase": "Ahora mira los muros",
         "vista": "detalle"
       },
       {
-        "frase": "Mira el centro",
-        "vista": "platillo"
+        "frase": "Y bajo el altar",
+        "vista": "detalle2"
       },
       {
         "frase": "Observa el barro negro",
@@ -3428,7 +3873,7 @@ export const salasResto: Sala[] = [
       "Pan de masa madre",
       "Hoja de salvia"
     ],
-    "guion": "Detente un momento a la distancia, como frente a un cuadro. En el Renacimiento, la mesa se pensaba igual que una pintura. Esta obra se llama Bodegón comestible, y reinterpreta los bodegones de la época y los banquetes de los grandes cocineros italianos, donde la comida se componía para ser admirada. Lleva cardo braseado, membrillo, higo y durazno lacados, pan de masa madre y salvia. Mira de dónde viene la luz: entra por un solo lado y deja el fondo en sombra. Es el claroscuro de los bodegones. Ahora busca el centro. La torre de cardo, coronada por higo y durazno, es el punto más alto y atrae tu mirada. A partir de ella, la composición desciende: el pan de masa madre a un lado y los cubos de membrillo al otro. Observa el brillo de la fruta frente a la corteza del pan. Nada está al azar. En esta sala el montaje se vuelve pictórico: el alimento se dispone para ser contemplado.",
+    "guion": "Detente un momento a la distancia, como frente a un cuadro. En el Renacimiento, la mesa se pensaba igual que una pintura. Esta obra se llama Bodegón comestible, y reinterpreta los bodegones de la época y los banquetes de los grandes cocineros italianos, donde la comida se componía para ser admirada. Lleva cardo braseado, cubos de membrillo, higo y durazno lacados, pan de masa madre y salvia. Mira de dónde viene la luz: entra por un solo lado y deja el fondo en sombra, como el claroscuro de los bodegones. Ahora busca el centro. La torre de cardo, coronada por higo y durazno, es el punto más alto; desde ella la composición desciende, con el pan de masa madre a un lado y los cubos de membrillo al otro. Baja la mirada al piso. El damero dibuja líneas que corren hacia un punto de fuga: es la perspectiva, el gran descubrimiento de los pintores de este siglo. Y al fondo, el pórtico con frontón recupera la arquitectura de Grecia y Roma. En esta sala el montaje se vuelve pictórico: el alimento se dispone para ser contemplado.",
     "audio": "salas/11/audioguia.mp3",
     "imagenes": [
       {
@@ -3552,16 +3997,16 @@ export const salasResto: Sala[] = [
         "escena": "sala",
         "pos": [
           0.0,
-          0.69,
-          -2.06
+          0.05,
+          -0.48
         ],
         "mira": [
           690,
           365,
           0.504
         ],
-        "fov": 36,
-        "libertad": 0.6
+        "fov": 26,
+        "libertad": 0.35
       },
       {
         "id": "platillo",
@@ -3601,18 +4046,36 @@ export const salasResto: Sala[] = [
         "nombre": "Perspectiva",
         "escena": "sala",
         "pos": [
-          -0.55,
-          0.05,
-          -1.29
+          -0.06,
+          0,
+          -0.18
         ],
         "mira": [
-          380,
-          568,
+          412.8,
+          545.28,
           0.522
         ],
-        "fov": 40,
-        "libertad": 0.7,
-        "nota": "El damero dibuja líneas que corren hacia un punto de fuga: el Renacimiento pensó la mesa desde un punto de vista, como un cuadro."
+        "fov": 26,
+        "libertad": 0.25,
+        "nota": "El damero corre hacia un punto de fuga: la perspectiva, el gran descubrimiento de los pintores renacentistas."
+      },
+      {
+        "id": "detalle2",
+        "nombre": "Pórtico",
+        "escena": "sala",
+        "pos": [
+          0.1,
+          0,
+          -0.3
+        ],
+        "mira": [
+          963.1999999999999,
+          222.71999999999997,
+          0.286
+        ],
+        "fov": 26,
+        "libertad": 0.25,
+        "nota": "La arquitectura de Grecia y Roma, recuperada por el Renacimiento."
       },
       {
         "id": "arco",
@@ -3669,6 +4132,18 @@ export const salasResto: Sala[] = [
         "vista": "detalle"
       },
       {
+        "id": "detalle2",
+        "escena": "sala",
+        "en": [
+          1100,
+          150,
+          0.286
+        ],
+        "etiqueta": "Pórtico con frontón",
+        "accion": "vista",
+        "vista": "detalle2"
+      },
+      {
         "id": "arco",
         "escena": "sala",
         "en": [
@@ -3680,6 +4155,18 @@ export const salasResto: Sala[] = [
         "accion": "sala",
         "sala": 12
       }
+    ],
+    "vitrinas": [
+      [
+        290,
+        600,
+        0.396
+      ],
+      [
+        1090,
+        600,
+        0.4
+      ]
     ],
     "paneles": {
       "vista": "obra",
@@ -3703,7 +4190,7 @@ export const salasResto: Sala[] = [
         ],
         "texto": "Cardo braseado",
         "lado": "izq",
-        "palabra": "torre de cardo"
+        "palabra": "cardo"
       },
       {
         "en": [
@@ -3743,7 +4230,7 @@ export const salasResto: Sala[] = [
         ],
         "texto": "Cubos de membrillo",
         "lado": "izq",
-        "palabra": "cubos de membrillo"
+        "palabra": "membrillo"
       },
       {
         "en": [
@@ -3752,7 +4239,8 @@ export const salasResto: Sala[] = [
           0.867
         ],
         "texto": "Hoja de salvia",
-        "lado": "der"
+        "lado": "der",
+        "palabra": "salvia"
       }
     ],
     "claves": [
@@ -3783,6 +4271,10 @@ export const salasResto: Sala[] = [
         "vista": "sala"
       },
       {
+        "frase": "Esta obra se llama",
+        "vista": "platillo"
+      },
+      {
         "frase": "Mira de dónde viene",
         "vista": "obra"
       },
@@ -3791,8 +4283,16 @@ export const salasResto: Sala[] = [
         "vista": "platillo"
       },
       {
-        "frase": "En esta sala el montaje",
+        "frase": "Baja la mirada al piso",
         "vista": "detalle"
+      },
+      {
+        "frase": "Y al fondo, el pórtico",
+        "vista": "detalle2"
+      },
+      {
+        "frase": "En esta sala el montaje",
+        "vista": "sala"
       }
     ]
   },
@@ -3812,7 +4312,7 @@ export const salasResto: Sala[] = [
       "Tres verduras torneadas",
       "Aceite de hierbas"
     ],
-    "guion": "Llegas al final del recorrido, y la sala se vuelve blanca. Aquí la historia del montaje se resume en un solo plato. La obra se llama Del templo al lienzo, y reinterpreta dos momentos de la cocina francesa: las grandes piezas montadas del siglo diecinueve y el plato individual de la alta cocina moderna. Mira primero la columna de la izquierda. Es un homenaje a Carême, el cocinero que decía que la pastelería era una rama de la arquitectura. Ahora desliza la mirada hacia la derecha: un pescado con beurre blanc y tres verduras torneadas, casi solos sobre la porcelana. Ese vacío es intencional. Con el servicio a la rusa, la atención pasó de la mesa entera al plato individual, y la nouvelle cuisine llevó esa idea al extremo. Recuerda la losa de piedra de la primera sala. Del alimento colocado sobre una superficie llegamos al alimento construido dentro de un espacio. Ese es el arte del montaje.",
+    "guion": "Llegas al final del recorrido. Aquí la historia del montaje se resume en un solo plato. La obra se llama Del templo al lienzo, y reinterpreta dos momentos de la cocina francesa: las grandes piezas montadas del siglo diecinueve y el plato individual de la alta cocina moderna. Mira primero la columna. Es un homenaje a Carême, el cocinero que decía que la pastelería era una rama de la arquitectura. A su lado, un pescado con beurre blanc y tres verduras torneadas, casi solos sobre la porcelana. Ese vacío es intencional. Ahora mira a la izquierda: la boiserie dorada y los candelabros recuerdan los salones donde se servían aquellas mesas desbordantes. Y a la derecha, la sala se vuelve blanca y desnuda, como el plato moderno: con el servicio a la rusa, la atención pasó de la mesa entera al plato individual, y la nouvelle cuisine llevó esa idea al extremo. Recuerda la losa de piedra de la primera sala. Del alimento colocado sobre una superficie llegamos al alimento construido dentro de un espacio. Ese es el arte del montaje.",
     "audio": "salas/12/audioguia.mp3",
     "imagenes": [
       {
@@ -3935,17 +4435,17 @@ export const salasResto: Sala[] = [
         "nombre": "La obra",
         "escena": "sala",
         "pos": [
-          -0.02,
-          0.28,
-          -1.75
+          -0.0,
+          0.02,
+          -0.41
         ],
         "mira": [
           680,
           420,
           0.602
         ],
-        "fov": 42,
-        "libertad": 0.6
+        "fov": 28,
+        "libertad": 0.35
       },
       {
         "id": "platillo",
@@ -3985,18 +4485,36 @@ export const salasResto: Sala[] = [
         "nombre": "Boiserie",
         "escena": "sala",
         "pos": [
-          -0.49,
-          0.05,
-          -1.14
+          -0.05,
+          0,
+          -0.16
         ],
         "mira": [
-          380,
+          412.8,
           260,
           0.596
         ],
-        "fov": 40,
-        "libertad": 0.7,
-        "nota": "El salón dorado recuerda la mesa barroca, llena de piezas. El plato blanco muestra el cambio: del exceso al vacío."
+        "fov": 26,
+        "libertad": 0.25,
+        "nota": "Los salones dorados donde se servían las mesas desbordantes de piezas montadas."
+      },
+      {
+        "id": "detalle2",
+        "nombre": "Sala blanca",
+        "escena": "sala",
+        "pos": [
+          0.06,
+          0,
+          -0.19
+        ],
+        "mira": [
+          963.1999999999999,
+          330,
+          0.478
+        ],
+        "fov": 26,
+        "libertad": 0.25,
+        "nota": "Muros desnudos, como el plato moderno: del exceso al vacío."
       },
       {
         "id": "arco",
@@ -4053,6 +4571,18 @@ export const salasResto: Sala[] = [
         "vista": "detalle"
       },
       {
+        "id": "detalle2",
+        "escena": "sala",
+        "en": [
+          1150,
+          330,
+          0.478
+        ],
+        "etiqueta": "La sala blanca",
+        "accion": "vista",
+        "vista": "detalle2"
+      },
+      {
         "id": "arco",
         "escena": "sala",
         "en": [
@@ -4064,6 +4594,18 @@ export const salasResto: Sala[] = [
         "accion": "sala",
         "sala": 1
       }
+    ],
+    "vitrinas": [
+      [
+        290,
+        600,
+        0.424
+      ],
+      [
+        1090,
+        600,
+        0.439
+      ]
     ],
     "paneles": {
       "vista": "obra",
@@ -4097,7 +4639,7 @@ export const salasResto: Sala[] = [
         ],
         "texto": "Pescado blanco con beurre blanc",
         "lado": "der",
-        "palabra": "beurre blanc"
+        "palabra": "beurre blanc|pescado"
       },
       {
         "en": [
@@ -4138,12 +4680,16 @@ export const salasResto: Sala[] = [
         "vista": "sala"
       },
       {
-        "frase": "Mira primero",
+        "frase": "La obra se llama",
         "vista": "platillo"
       },
       {
-        "frase": "Con el servicio a la rusa",
+        "frase": "Ahora mira a la izquierda",
         "vista": "detalle"
+      },
+      {
+        "frase": "Y a la derecha",
+        "vista": "detalle2"
       },
       {
         "frase": "Recuerda la losa",

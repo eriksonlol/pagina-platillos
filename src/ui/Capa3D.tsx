@@ -1,11 +1,12 @@
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import * as THREE from 'three'
 import type { P3, Sala } from '../data/salas'
 import { camara, mundo } from '../scene/Escena'
 import { getEstado, setEstado, useEstado } from '../lib/store'
 import { reproducirGuiado } from '../lib/recorrido'
 import { irASala } from '../lib/navegacion'
-import { montajes } from '../data/datos'
+import { montajes, objetos } from '../data/datos'
+import { reproducirTexto } from '../lib/audioguia'
 
 // Todo lo que flota en la sala: puntos de luz, paneles junto a la obra,
 // etiquetas de los elementos del platillo. Se anclan a puntos 3D y se
@@ -20,6 +21,8 @@ export function Capa3D({ sala }: { sala: Sala }) {
   const panel = useEstado((e) => e.panel)
   const resaltado = useEstado((e) => e.resaltado)
   const v = useRef(vista)
+  const [vitrina, setVitrina] = useState<number | null>(null)
+  useEffect(() => setVitrina(null), [sala, vista])
   v.current = vista
 
   const reg = (id: string, a: Omit<Ancla, 'el'>) => (el: HTMLElement | null) => {
@@ -134,6 +137,37 @@ export function Capa3D({ sala }: { sala: Sala }) {
           </div>
         </article>
       </div>
+
+      {/* vitrinas con los objetos de la época, de pie en la sala */}
+      {(sala.vitrinas ?? []).map((en, i) => {
+        const o = objetos[sala.numero]?.[i]
+        if (!o) return null
+        const nn = String(sala.numero).padStart(2, '0')
+        const abierta = vitrina === i
+        return (
+          <div key={'v' + i} ref={reg('vitrina-' + i, { escena: 'sala', en, vista: 'sala', modo: 'punto' })} className={`vitrina ${i === 0 ? 'vitrina--izq' : 'vitrina--der'} ${abierta ? 'vitrina--abierta' : ''}`}>
+            <button
+              className="vitrina__caja"
+              onPointerEnter={inclinar(en)}
+              onPointerLeave={inclinar(null)}
+              onClick={() => {
+                setVitrina(abierta ? null : i)
+                if (!abierta) reproducirTexto(o.dato, `salas/${nn}/dato-${i + 1}.mp3`, `Objeto de época · ${o.titulo}`)
+              }}
+            >
+              <span className="vitrina__vidrio">
+                <img src={`salas/${nn}/objeto-${i + 1}.webp`} alt="" onError={(e) => (e.currentTarget.style.display = 'none')} />
+                <span className="vitrina__marca">{o.titulo.slice(0, 1)}</span>
+              </span>
+              <span className="vitrina__placa">
+                <span className="vitrina__epoca">Objeto de época</span>
+                <span className="vitrina__titulo">{o.titulo}</span>
+              </span>
+            </button>
+            {abierta && <p className="vitrina__dato">{o.dato}</p>}
+          </div>
+        )
+      })}
 
       {/* elementos del platillo, señalados sobre la obra */}
       {sala.elementos.map((el, i) => (

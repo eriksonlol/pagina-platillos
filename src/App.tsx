@@ -8,7 +8,7 @@ import { Ficha } from './ui/Ficha'
 import { Reproductor } from './ui/Reproductor'
 import { Capa3D } from './ui/Capa3D'
 import { useEstado } from './lib/store'
-import { volumenAmbiente } from './lib/ambiente'
+import { cambiarAmbiente, volumenAmbiente } from './lib/ambiente'
 import { useRecorridoGuiado } from './lib/recorrido'
 import { irASala, registrarVelo } from './lib/navegacion'
 import { salaDelEnlace, setEstado } from './lib/store'
@@ -43,6 +43,11 @@ export default function App() {
   useEffect(() => {
     document.title = `Sala ${sala.numero} · ${sala.nombre} — Del fuego al lienzo`
   }, [sala])
+
+  // cada sala tiene su propio ambiente sonoro
+  useEffect(() => {
+    if (dentro) cambiarAmbiente(sala.numero)
+  }, [dentro, sala.numero])
 
   // el ambiente baja mientras habla la audioguía
   useEffect(() => {

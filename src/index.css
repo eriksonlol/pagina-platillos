@@ -362,3 +362,34 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .mampara__epoca { font-family: var(--sans) !important; font-size: 0.68rem !important; letter-spacing: 0.16em; text-transform: uppercase; color: var(--ocre); margin: 0; }
 .ficha .mampara__titulo { font-family: var(--serif); font-size: 1.5rem; font-weight: 400; font-style: italic; letter-spacing: 0; text-transform: none; color: var(--tinta); margin: 0.2rem 0 0.4rem; }
 .mampara .boton-flotante { color: var(--tinta); border-color: rgba(43,30,21,0.3); margin-top: 0.4rem; }
+/* el ingrediente nombrado: un aro lo rodea en el plato y la línea se alarga hacia su etiqueta */
+.elemento__punto::after { content: ''; position: absolute; left: 50%; top: 50%; width: 0; height: 0; border: 1.5px solid rgba(255,227,194,0.9); border-radius: 50%; transform: translate(-50%, -50%); opacity: 0; transition: width 0.5s, height 0.5s, opacity 0.5s; }
+.elemento--activo .elemento__punto::after { width: 64px; height: 64px; opacity: 1; }
+.elemento--activo .elemento__linea { background: #ffe3c2; height: 2px; box-shadow: 0 0 8px rgba(255,160,80,0.7); }
+
+/* ── vitrinas con objetos de época, de pie en la sala ── */
+.vitrina { width: 0; height: 0; }
+.vitrina__caja { position: absolute; left: 0; bottom: 0; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; background: none; border: 0; padding: 0; cursor: pointer; color: inherit; font: inherit; }
+.vitrina__vidrio {
+  position: relative; display: grid; place-items: center; width: 124px; height: 104px; overflow: hidden;
+  background: linear-gradient(160deg, rgba(255,255,255,0.16), rgba(255,255,255,0.03) 45%, rgba(255,255,255,0.1));
+  border: 1px solid rgba(255,240,220,0.45); border-bottom: 0; border-radius: 3px 3px 0 0;
+  box-shadow: inset 0 0 22px rgba(255,230,200,0.16), 0 0 30px rgba(255,190,120,0.12); backdrop-filter: blur(2px);
+  transition: transform 0.4s, box-shadow 0.4s;
+}
+.vitrina__vidrio img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 1; opacity: 0.92; }
+.vitrina__vidrio::after { content: ""; position: absolute; inset: 0; z-index: 2; background: linear-gradient(160deg, rgba(255,255,255,0.22), transparent 40%, rgba(255,255,255,0.08)); }
+.vitrina__marca { font-family: Fraunces, serif; font-style: italic; font-size: 2.6rem; color: rgba(255,230,200,0.55); }
+.vitrina__placa { display: flex; flex-direction: column; align-items: center; width: 140px; padding: 0.45rem 0.5rem 0.5rem; background: linear-gradient(#3a2a1f, #24190f); border-top: 2px solid rgba(214,150,90,0.8); box-shadow: 0 10px 24px rgba(0,0,0,0.5); text-align: center; }
+.vitrina__epoca { font-size: 0.55rem; letter-spacing: 0.16em; text-transform: uppercase; color: #d9965a; }
+.vitrina__titulo { font-family: Fraunces, serif; font-size: 0.82rem; line-height: 1.15; color: #f6eadb; margin-top: 0.15rem; }
+.vitrina__caja:hover .vitrina__vidrio, .vitrina--abierta .vitrina__vidrio { transform: translateY(-3px); box-shadow: inset 0 0 26px rgba(255,230,200,0.3), 0 0 40px rgba(255,190,120,0.3); }
+.vitrina__dato { position: absolute; bottom: 190px; width: 15rem; margin: 0; padding: 0.8rem 0.95rem; background: rgba(28,20,14,0.92); border-left: 2px solid #d9965a; font-family: Fraunces, serif; font-size: 0.86rem; line-height: 1.4; color: #f3e6d6; box-shadow: 0 12px 30px rgba(0,0,0,0.5); }
+.vitrina--izq .vitrina__dato { left: -66px; }
+.vitrina--der .vitrina__dato { right: -66px; }
+@media (max-width: 700px) {
+  .vitrina__vidrio { width: 64px; height: 76px; }
+  .vitrina__placa { width: 96px; }
+  .vitrina__titulo { font-size: 0.7rem; }
+  .vitrina__dato { width: 12rem; bottom: 140px; }
+}

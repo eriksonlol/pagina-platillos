@@ -13,3 +13,6 @@ createRoot(document.getElementById('root')!).render(
     <App />
   </StrictMode>,
 )
+
+// sólo en desarrollo: acceso al estado para revisar tomas con capturas automáticas
+if (import.meta.env.DEV) import('./lib/store').then((m) => Object.assign(window, { __estado: m }))

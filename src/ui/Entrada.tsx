@@ -5,7 +5,7 @@ import { darBienvenida } from './Preguntas'
 
 export function Entrada({ sala }: { sala: Sala }) {
   const entrar = () => {
-    iniciarAmbiente()
+    iniciarAmbiente(sala.numero)
     setEstado({ dentro: true })
     // la guía da la bienvenida y pregunta si comenzar la visita
     setTimeout(darBienvenida, 1200)

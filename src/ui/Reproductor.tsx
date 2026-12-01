@@ -4,10 +4,12 @@ import { detener, pausarOReanudar } from '../lib/audioguia'
 
 export function Reproductor({ sala }: { sala: Sala }) {
   const a = useEstado((e) => e.audio)
+  // con la tarjeta de pregunta abierta, su texto ya está a la vista: no se duplica como subtítulo
+  const pregunta = useEstado((e) => e.pregunta)
   if (!a.activo) return null
   return (
     <div className="reproductor" role="region" aria-label="Audioguía">
-      <p className="reproductor__frase" aria-live="polite">{a.frase}</p>
+      {!pregunta && <p className="reproductor__frase" aria-live="polite">{a.frase}</p>}
       <div className="reproductor__barra">
         <button className="reproductor__play" onClick={() => pausarOReanudar(sala)} aria-label={a.reproduciendo ? 'Pausar' : 'Reproducir'}>
           {a.reproduciendo ? (
