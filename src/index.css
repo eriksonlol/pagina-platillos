@@ -259,6 +259,10 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .ficha h3 { font-size: 0.72rem; letter-spacing: 0.18em; text-transform: uppercase; font-weight: 500; margin: 1.8rem 0 0.6rem; color: #6d5a49; }
 .ficha p { font-family: var(--serif); font-size: 1rem; line-height: 1.68; }
 .capitular::first-letter { float: left; font-size: 3.6rem; line-height: 0.85; padding: 0.35rem 0.5rem 0 0; color: var(--ocre); font-style: italic; }
+.ficha__montaje { font-family: var(--serif); font-style: italic; font-size: 1.25rem !important; color: var(--ocre); margin-bottom: 0.3rem; }
+.fuentes { margin: 0 0 2rem; padding-top: 0.4rem; border-top: 1px solid rgba(43,30,21,0.15); }
+.fuentes .fuentes__ref { font-size: 0.82rem; line-height: 1.5; padding-left: 1.6rem; text-indent: -1.6rem; margin-bottom: 0.45rem; color: #4a3b2e; }
+.fuentes .fuentes__nota { font-family: var(--sans); font-size: 0.72rem; line-height: 1.5; color: #8a7966; margin-top: 0.6rem; }
 .ingredientes { list-style: none; font-family: var(--serif); margin-bottom: 2rem; }
 .ingredientes li { padding: 0.5rem 0; border-bottom: 1px dotted rgba(43,30,21,0.25); }
 
