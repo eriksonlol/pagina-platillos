@@ -381,3 +381,12 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   .vitrina__titulo { font-size: 0.7rem; }
   .vitrina__dato { width: 12rem; bottom: 110px; }
 }
+
+/* celular en horizontal: la portada cabe sin desplazarse */
+@media (max-height: 500px) {
+  .entrada { padding: 1.2rem 5vw; }
+  .entrada__caja { gap: 0.7rem; }
+  .entrada h1 { font-size: 2.6rem; }
+  .entrada__bajada, .entrada__ayuda { display: none; }
+  .entrada__sala { padding: 0.6rem 0; }
+}
