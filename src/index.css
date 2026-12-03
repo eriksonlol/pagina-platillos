@@ -74,7 +74,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .botonera { position: absolute; top: max(1.4rem, env(safe-area-inset-top)); right: 1.4rem; display: flex; gap: 0.5rem; }
 .redondo {
   width: 3.6rem; height: 3.6rem; border-radius: 50%; border: 1px solid rgba(239,228,208,0.35);
-  font-size: 0.68rem; letter-spacing: 0.14em; text-transform: uppercase; backdrop-filter: blur(6px);
+  padding: 0; font-size: 0.66rem; letter-spacing: 0.08em; text-transform: uppercase; backdrop-filter: blur(6px);
   background: rgba(18,12,8,0.35); transition: 0.3s;
 }
 .redondo:hover { border-color: var(--ocre); background: rgba(200,100,45,0.25); }
@@ -171,8 +171,8 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   .capa3d .claves { bottom: 5.2rem; width: calc(100% - 1.6rem); padding: 0.7rem 0.9rem; }
   .claves dl { grid-template-columns: 1fr 1fr; gap: 0.4rem 0.8rem; }
   .claves dd { font-size: 0.78rem; }
-  .capa3d .volver { right: 0.8rem; top: 5.4rem; }
-  .elemento__texto { font-size: 0.82rem; }
+  .capa3d .volver { left: 1rem; right: auto; top: 5.6rem; }
+  .elemento__texto { font-size: 0.82rem; white-space: normal; width: max-content; max-width: 8.5rem; line-height: 1.2; }
   .elemento__linea { width: 2rem; }
   .elemento--izq .elemento__texto { right: calc(2rem + 12px); }
   .elemento--der .elemento__texto { left: calc(2rem + 12px); }
@@ -276,7 +276,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .tomas__guia { padding: 0.6rem 0.9rem 0.6rem 0.7rem; }
   .nota-vista { left: 1rem; right: 1rem; bottom: 5.6rem; font-size: 0.95rem; }
   .sello-guiado { top: auto; bottom: 9.5rem; }
-  .redondo { width: 3.1rem; height: 3.1rem; font-size: 0.6rem; }
+  .redondo { width: 3.1rem; height: 3.1rem; font-size: 0.56rem; letter-spacing: 0.04em; }
   .ficha { top: 8vh; width: 100%; transform: translateY(102%); border-radius: 14px 14px 0 0; }
   .ficha.abierta { transform: none; }
   .ficha__texto { padding: 1.4rem 1.4rem 3rem; }
@@ -380,4 +380,13 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   .vitrina__placa { width: 96px; }
   .vitrina__titulo { font-size: 0.7rem; }
   .vitrina__dato { width: 12rem; bottom: 110px; }
+}
+
+/* celular en horizontal: la portada cabe sin desplazarse */
+@media (max-height: 500px) {
+  .entrada { padding: 1.2rem 5vw; }
+  .entrada__caja { gap: 0.7rem; }
+  .entrada h1 { font-size: 2.6rem; }
+  .entrada__bajada, .entrada__ayuda { display: none; }
+  .entrada__sala { padding: 0.6rem 0; }
 }

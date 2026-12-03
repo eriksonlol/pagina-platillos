@@ -77,6 +77,15 @@ export function Capa3D({ sala }: { sala: Sala }) {
           }
           const giro = camara.mouse.x * -7
           if (ver && a.el.classList.contains('punto-luz') && Math.hypot(cursor.x - x, cursor.y - y) < 90) cerca = true
+          if (movil && a.modo === 'punto' && a.el.classList.contains('elemento')) {
+            // en pantallas angostas la etiqueta cambia de lado si se saldría por el borde
+            const txt = a.el.querySelector<HTMLElement>('.elemento__texto')
+            const izq = a.el.dataset.lado === 'izq'
+            const ancho = (txt?.offsetWidth ?? 0) + 44
+            const sale = izq ? x - ancho < 4 : x + ancho > camara.ancho - 4
+            a.el.classList.toggle('elemento--izq', izq !== sale)
+            a.el.classList.toggle('elemento--der', izq === sale)
+          }
           if (a.modo === 'punto') a.el.style.transform = `translate3d(${x}px, ${y}px, 0)`
           else if (a.modo === 'izq') a.el.style.transform = `translate3d(${x}px, ${y}px, 0) translate(calc(-100% - 2.4rem), -50%) perspective(900px) rotateY(${12 + giro}deg)`
           else if (a.modo === 'der') a.el.style.transform = `translate3d(${x}px, ${y}px, 0) translate(2.4rem, -50%) perspective(900px) rotateY(${-12 + giro}deg)`
@@ -170,7 +179,7 @@ export function Capa3D({ sala }: { sala: Sala }) {
 
       {/* elementos del platillo, señalados sobre la obra */}
       {sala.elementos.map((el, i) => (
-        <div key={i} ref={reg('el-' + i, { escena: 'platillo', en: el.en, vista: 'platillo', modo: 'punto' })} className={`elemento elemento--${el.lado} ${resaltado === null ? '' : resaltado === i ? 'elemento--activo' : 'elemento--tenue'}`} style={{ transitionDelay: `${0.2 + i * 0.15}s` }}>
+        <div key={i} ref={reg('el-' + i, { escena: 'platillo', en: el.en, vista: 'platillo', modo: 'punto' })} data-lado={el.lado} className={`elemento elemento--${el.lado} ${resaltado === null ? '' : resaltado === i ? 'elemento--activo' : 'elemento--tenue'}`} style={{ transitionDelay: `${0.2 + i * 0.15}s` }}>
           <span className="elemento__punto" />
           <span className="elemento__linea" />
           <span className="elemento__texto">{el.texto}</span>
