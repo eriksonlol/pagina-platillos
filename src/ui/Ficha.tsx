@@ -2,7 +2,11 @@ import { useEffect, useState } from 'react'
 import type { Sala } from '../data/salas'
 import { setEstado, useEstado } from '../lib/store'
 import { reproducirGuiado } from '../lib/recorrido'
-import { montajes } from '../data/datos'
+import { fuentes, montajes } from '../data/datos'
+
+// Convierte *cursiva* en <em> para los títulos de las referencias.
+const cursiva = (t: string) =>
+  t.split('*').map((p, i) => (i % 2 ? <em key={i}>{p}</em> : p))
 
 export function Ficha({ sala }: { sala: Sala }) {
   const abierta = useEstado((e) => e.panel === 'ficha')
@@ -39,7 +43,8 @@ export function Ficha({ sala }: { sala: Sala }) {
           <p className="ficha__lema">{sala.lema}</p>
 
           <h3>Tipo de montaje</h3>
-          <p><strong>{montajes[sala.numero]?.tipo}.</strong> {montajes[sala.numero]?.nota}</p>
+          <p className="ficha__montaje">{montajes[sala.numero]?.tipo}</p>
+          <p>{montajes[sala.numero]?.nota}</p>
 
           <h3>Análisis de composición visual</h3>
           <p className="capitular">{sala.analisis}</p>
@@ -51,6 +56,17 @@ export function Ficha({ sala }: { sala: Sala }) {
           <ul className="ingredientes">
             {sala.ingredientes.map((i) => <li key={i}>{i}</li>)}
           </ul>
+
+          {fuentes[sala.numero] && (
+            <section className="fuentes">
+              <h3>Fuentes</h3>
+              {fuentes[sala.numero].refs.map((r) => <p key={r} className="fuentes__ref">{cursiva(r)}</p>)}
+              {fuentes[sala.numero].clasicas && (
+                <p className="fuentes__nota">Obras clásicas citadas en el texto: {cursiva(fuentes[sala.numero].clasicas!)}</p>
+              )}
+              <p className="fuentes__nota">La imagen de la obra se generó con Gemini a partir del prompt registrado en el dossier curatorial.</p>
+            </section>
+          )}
 
           <button className="boton boton--claro" onClick={() => { cerrar(); reproducirGuiado(sala) }}>
             Escuchar la audioguía
