@@ -11,21 +11,21 @@ export type Objeto = {
   prompt: string
 }
 
-// Tipo de montaje (emplatado) según la clasificación usual en gastronomía,
+// Tipo de montaje según las técnicas de emplatado vistas en clase (sesión 10),
 // con una nota que explica cómo se ve en la obra de la sala.
 export const montajes: Record<number, { tipo: string; nota: string }> = {
-  1: { tipo: 'Montaje rústico o natural', nota: 'El alimento se presenta tal como es, sobre un soporte natural (la losa volcánica), sin geometría impuesta: la costilla traza una diagonal y los tubérculos quedan libres para equilibrar el peso.' },
-  2: { tipo: 'Montaje lineal o en paralelo', nota: 'Los elementos se alinean en franjas paralelas que se leen de arriba abajo, como los registros de un friso mesopotámico.' },
-  3: { tipo: 'Montaje vertical o en altura', nota: 'El alimento se apila en capas simétricas sobre un eje y se levanta hacia arriba hasta el remate dorado, como una ofrenda de altar.' },
-  4: { tipo: 'Montaje circular con espacio negativo', nota: 'Los bocados se reúnen al centro, un anillo los rodea y el borde negro del plato queda vacío a propósito: el espacio libre también compone.' },
-  5: { tipo: 'Montaje deconstruido', nota: 'Los elementos del plato del séder se separan en piezas precisas (lámina de matzá, quenelle de jaroset, gel de rábano) sobre una losa casi vacía, sin perder su orden simbólico.' },
-  6: { tipo: 'Montaje radial o concéntrico', nota: 'Una cúpula dominante ocupa el centro y un anillo de colores se repite a su alrededor, como el mosaico de un jardín persa.' },
-  7: { tipo: 'Montaje en espiral', nota: 'Las piezas de pescado giran hacia el centro y disminuyen de tamaño en proporción, hasta la concavidad con el gel de vino.' },
-  8: { tipo: 'Montaje central con trampantojo', nota: 'Una pieza central monumental rodeada de abundancia, donde casi nada es lo que parece: el huevo es espuma de queso y las frutas son paté.' },
-  9: { tipo: 'Montaje simétrico o en espejo', nota: 'Volumen frontal construido en espejo sobre un eje, como un escudo o una fortaleza comestible levantada sobre pan.' },
-  10: { tipo: 'Montaje geométrico', nota: 'Los elementos se ordenan en un quincunce, cuatro puntos y un centro, que dibuja los cuatro rumbos del cosmos mesoamericano.' },
-  11: { tipo: 'Montaje piramidal o de bodegón', nota: 'Las piezas forman una pirámide que guía la mirada desde un solo punto de vista, con luz lateral y fondo oscuro, como un bodegón.' },
-  12: { tipo: 'Montaje minimalista y asimétrico', nota: 'Pocos elementos desplazados del centro sobre porcelana blanca, con mucho espacio vacío: el plato funciona como un lienzo.' },
+  1: { tipo: 'Emplatado transversal', nota: 'La costilla cruza la losa en diagonal y marca el movimiento; los tubérculos dispersos del otro lado equilibran el peso.' },
+  2: { tipo: 'Emplatado horizontal', nota: 'Los elementos se alinean en franjas paralelas que se leen de arriba abajo, como los registros de un friso mesopotámico.' },
+  3: { tipo: 'Emplatado simétrico', nota: 'Una torre de capas iguales levantada sobre un eje: cada lado repite al otro hasta el remate dorado.' },
+  4: { tipo: 'Emplatado central', nota: 'Los dumplings se reúnen en el centro del plato y el borde negro queda vacío a propósito para enmarcarlos.' },
+  5: { tipo: 'Emplatado central', nota: 'La matzá ocupa el centro de una losa casi vacía y a su alrededor se colocan, en piezas precisas, los alimentos del séder.' },
+  6: { tipo: 'Emplatado circular', nota: 'Una cúpula de arroz en el centro y un anillo de colores que se repite a su alrededor, como el mosaico de un jardín persa.' },
+  7: { tipo: 'Emplatado rítmico', nota: 'Las piezas de pescado se repiten en espiral y disminuyen de tamaño en proporción hasta el gel de vino del centro.' },
+  8: { tipo: 'Emplatado central', nota: 'Una pieza monumental domina el centro de la bandeja y la abundancia la rodea, pensada para sorprender.' },
+  9: { tipo: 'Emplatado simétrico', nota: 'Volumen frontal construido en espejo sobre un eje, como un escudo o una fortaleza comestible levantada sobre pan.' },
+  10: { tipo: 'Emplatado circular', nota: 'Las flores de calabaza giran alrededor del centro y ordenan el plato en cuatro rumbos, como el cosmos mesoamericano.' },
+  11: { tipo: 'Emplatado en escala', nota: 'Las piezas suben de altura hasta formar una pirámide que guía la mirada, como en un bodegón con luz lateral.' },
+  12: { tipo: 'Emplatado asimétrico', nota: 'Pocos elementos desplazados del centro sobre porcelana blanca, con mucho espacio vacío: el plato funciona como un lienzo.' },
 }
 
 // Fuentes de la ficha de cada sala, en formato APA 7.
