@@ -11,19 +11,57 @@ export type Objeto = {
   prompt: string
 }
 
+// Tipo de montaje según las técnicas de emplatado vistas en clase (sesión 10),
+// con una nota que explica cómo se ve en la obra de la sala.
 export const montajes: Record<number, { tipo: string; nota: string }> = {
-  1: { tipo: 'Montaje directo sobre superficie', nota: 'El grado cero: una sola pieza a ras de piedra, sin construcción vertical.' },
-  2: { tipo: 'Montaje en registros', nota: 'Franjas paralelas que ordenan el alimento por niveles, como un friso.' },
-  3: { tipo: 'Montaje vertical axial', nota: 'Una torre simétrica levantada sobre un eje: el alimento se construye hacia arriba.' },
-  4: { tipo: 'Montaje radial con espacio vacío', nota: 'Un centro, un anillo continuo y el borde negro como silencio que compone.' },
-  5: { tipo: 'Montaje plano y concéntrico', nota: 'Un plato dentro del plato y una espiral que narra; el valor está en el símbolo.' },
-  6: { tipo: 'Montaje radial de deslumbramiento', nota: 'Cúpula dominante y anillo de color repetido como un mosaico sobre metal.' },
-  7: { tipo: 'Montaje radial en espiral', nota: 'Piezas decrecientes que giran hacia un centro: proporción y medida.' },
-  8: { tipo: 'Montaje de impacto', nota: 'Pieza central monumental y anillo de abundancia pensados para sorprender.' },
-  9: { tipo: 'Montaje arquitectónico', nota: 'Volumen frontal y simétrico, como un escudo o una fortaleza comestible.' },
-  10: { tipo: 'Montaje ritual y cósmico', nota: 'Quincunce de cuatro rumbos y un centro; el soporte también se come.' },
-  11: { tipo: 'Montaje pictórico piramidal', nota: 'Composición de bodegón con un punto de vista y una sola luz lateral.' },
-  12: { tipo: 'Montaje minimalista en plato individual', nota: 'Asimetría deliberada y espacio negativo: el plato como lienzo.' },
+  1: { tipo: 'Emplatado transversal', nota: 'La costilla cruza la losa en diagonal y marca el movimiento; los tubérculos dispersos del otro lado equilibran el peso.' },
+  2: { tipo: 'Emplatado horizontal', nota: 'Los elementos se alinean en franjas paralelas que se leen de arriba abajo, como los registros de un friso mesopotámico.' },
+  3: { tipo: 'Emplatado simétrico', nota: 'Una torre de capas iguales levantada sobre un eje: cada lado repite al otro hasta el remate dorado.' },
+  4: { tipo: 'Emplatado central', nota: 'Los dumplings se reúnen en el centro del plato y el borde negro queda vacío a propósito para enmarcarlos.' },
+  5: { tipo: 'Emplatado central', nota: 'La matzá ocupa el centro de una losa casi vacía y a su alrededor se colocan, en piezas precisas, los alimentos del séder.' },
+  6: { tipo: 'Emplatado circular', nota: 'Una cúpula de arroz en el centro y un anillo de colores que se repite a su alrededor, como el mosaico de un jardín persa.' },
+  7: { tipo: 'Emplatado rítmico', nota: 'Las piezas de pescado se repiten en espiral y disminuyen de tamaño en proporción hasta el gel de vino del centro.' },
+  8: { tipo: 'Emplatado central', nota: 'Una pieza monumental domina el centro de la bandeja y la abundancia la rodea, pensada para sorprender.' },
+  9: { tipo: 'Emplatado simétrico', nota: 'Volumen frontal construido en espejo sobre un eje, como un escudo o una fortaleza comestible levantada sobre pan.' },
+  10: { tipo: 'Emplatado circular', nota: 'Las flores de calabaza giran alrededor del centro y ordenan el plato en cuatro rumbos, como el cosmos mesoamericano.' },
+  11: { tipo: 'Emplatado en escala', nota: 'Las piezas suben de altura hasta formar una pirámide que guía la mirada, como en un bodegón con luz lateral.' },
+  12: { tipo: 'Emplatado asimétrico', nota: 'Pocos elementos desplazados del centro sobre porcelana blanca, con mucho espacio vacío: el plato funciona como un lienzo.' },
+}
+
+// Fuentes de la ficha de cada sala, en formato APA 7.
+const REF = {
+  wrangham: 'Wrangham, R. (2009). *Catching fire: How cooking made us human*. Basic Books.',
+  flandrin: 'Flandrin, J.-L., y Montanari, M. (Dirs.). (2004). *Historia de la alimentación*. Trea.',
+  montanari: 'Montanari, M. (2006). *La comida como cultura*. Trea.',
+  bottero: 'Bottéro, J. (2004). *The oldest cuisine in the world: Cooking in Mesopotamia* (T. L. Fagan, Trad.). University of Chicago Press.',
+  dalby: 'Dalby, A. (2003). *Food in the ancient world from A to Z*. Routledge.',
+  wilkins: 'Wilkins, J. M., y Hill, S. (2006). *Food in the ancient world*. Blackwell.',
+  chang: 'Chang, K. C. (Ed.). (1977). *Food in Chinese culture: Anthropological and historical perspectives*. Yale University Press.',
+  macdonald: 'MacDonald, N. (2008). *What did the ancient Israelites eat? Diet in biblical times*. William B. Eerdmans.',
+  strong: 'Strong, R. (2002). *Feast: A history of grand eating*. Jonathan Cape.',
+  scully: 'Scully, T. (1995). *The art of cookery in the Middle Ages*. Boydell Press.',
+  coe: 'Coe, S. D. (1994). *America\'s first cuisines*. University of Texas Press.',
+  coecoe: 'Coe, S. D., y Coe, M. D. (2013). *The true history of chocolate* (3.ª ed.). Thames & Hudson.',
+  diaz: 'Díaz del Castillo, B. (2011). *Historia verdadera de la conquista de la Nueva España* (G. Serés, Ed.). Real Academia Española; Galaxia Gutenberg; Círculo de Lectores. (Obra original publicada en 1632)',
+  scappi: 'Scappi, B. (2008). *The Opera of Bartolomeo Scappi (1570): L\'arte et prudenza d\'un maestro cuoco* (T. Scully, Trad.). University of Toronto Press. (Obra original publicada en 1570)',
+  kelly: 'Kelly, I. (2004). *Cooking for kings: The life of Antonin Carême, the first celebrity chef*. Walker & Company.',
+  spence: 'Spence, C., y Piqueras-Fiszman, B. (2014). *The perfect meal: The multisensory science of food and dining*. Wiley-Blackwell.',
+}
+
+/** Referencias de cada ficha y, aparte, las obras clásicas citadas en el texto. */
+export const fuentes: Record<number, { refs: string[]; clasicas?: string }> = {
+  1: { refs: [REF.wrangham, REF.flandrin, REF.montanari] },
+  2: { refs: [REF.bottero, REF.dalby, REF.flandrin] },
+  3: { refs: [REF.wilkins, REF.dalby, REF.flandrin] },
+  4: { refs: [REF.chang, REF.flandrin], clasicas: 'Confucio, *Analectas*, libro X.' },
+  5: { refs: [REF.macdonald, REF.flandrin], clasicas: 'La Biblia: Éxodo 12, Levítico 11 y Deuteronomio 8 y 14.' },
+  6: { refs: [REF.wilkins, REF.dalby, REF.strong], clasicas: 'Heródoto, *Historias*, libro IX; Ateneo, *Banquete de los eruditos*, libro IV.' },
+  7: { refs: [REF.wilkins, REF.dalby, REF.strong] },
+  8: { refs: [REF.strong, REF.dalby, REF.wilkins], clasicas: 'Petronio, *Satiricón* (Cena de Trimalción); Apicio, *De re coquinaria*.' },
+  9: { refs: [REF.scully, REF.strong, REF.flandrin] },
+  10: { refs: [REF.coe, REF.coecoe, REF.diaz], clasicas: '*Popol Vuh*; Bernardino de Sahagún, *Códice Florentino*.' },
+  11: { refs: [REF.scappi, REF.strong, REF.flandrin] },
+  12: { refs: [REF.kelly, REF.spence, REF.strong, REF.flandrin] },
 }
 
 const P = 'Museum product photograph of a single historical object on a plain warm dark background, soft directional light, centered, no text, no people, photorealistic, 4k. Object: '
